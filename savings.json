@@ -1,0 +1,210 @@
+[
+ {
+  "shop": "PayPal",
+  "tag": "Cashback",
+  "title": "£15 back on your first Pay Later purchase",
+  "detail": "Use PayPal Pay in 3 or Pay in 30 for the first time on a purchase of £100 or more and PayPal adds £15 cashback about 35 days later. It ends on 7 January 2027, or sooner if 140,000 people claim it. Works where PayPal's Pay Later is offered at checkout.",
+  "url": "https://www.paypal.com/uk/digital-wallet/ways-to-pay/buy-now-pay-later",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "PayPal",
+  "tag": "Cashback",
+  "title": "3% monthly cashback category",
+  "detail": "In the PayPal app you can choose a spending category each month and earn 3% back when you pay online with PayPal checkout, capped at £15 a month. Pick the category that covers electronics before you buy.",
+  "url": "https://www.paypal.com/uk/cshelp/article/how-does-cashback-work--help958",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "PayPal",
+  "tag": "Rewards",
+  "title": "PayPal+ points",
+  "detail": "PayPal's free PayPal+ scheme gives 1 point per £1 on the PayPal debit card (100 points = £1, so about 1% back) until 19 January 2027. From 20 January the debit-card rate drops to 1 point per £10 (about 0.1%), so if you plan to pay with the card, doing it before then earns ten times more. Other PayPal payments, including Pay in 3, already earn only 1 point per £10.",
+  "url": "https://scrimpr.co.uk/news/paypal-debit-card-points/",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "PayPal",
+  "tag": "Reward",
+  "title": "£30 online reward for PayPal Credit Card holders",
+  "detail": "If you have the PayPal Credit Card, enrol in the December offer and make three in-store purchases of £20 or more to get a £30 reward towards your next online purchase, which could go on a monitor. Ends 31 December 2026, or once 100,000 people have earned it.",
+  "url": "https://www.paypal.com/uk/campaign/ppccinstoreterms",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Currys",
+  "tag": "Cashback site",
+  "title": "Up to 15% via TopCashback / Quidco",
+  "detail": "TopCashback and Quidco both advertise up to 15% at Currys, but rates run from 1% to 15% depending on what you buy and no monitor-specific rate is shown. Count it as a bonus rather than a guarantee.",
+  "url": "https://scrimpr.co.uk/cashback/currys/",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Currys",
+  "tag": "Gift card",
+  "title": "Up to 5.75% back with a discounted gift card",
+  "detail": "Buy a Currys gift card first through EverUp (5.75%), Gains (5.5%) or TopGiftCards on TopCashback (5.5%), then spend it online. Check the cashback site's terms before combining it with a click-through.",
+  "url": "https://scrimpr.co.uk/cashback/currys/",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Currys",
+  "tag": "Code",
+  "title": "£10 off code, plus New Year sale to 2 February",
+  "detail": "TechRadar (updated 26 December) still lists a Currys code for £10 off any purchase, with no expiry or minimum shown. Currys' New Year sale promises up to 40% off thousands of products until 2 February 2027. There's no monitor-specific code right now.",
+  "url": "https://www.techradar.com/uk/coupons/currys-uk",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Overclockers",
+  "tag": "Sale",
+  "title": "Sale up to 50% off, free delivery to 31 Dec",
+  "detail": "With the Christmas codes now expired, TechRadar (updated 26 December) lists Overclockers' sale at up to 50% off and a free-delivery offer shown as ending 31 December 2026. Countdown dates on the page don't all agree, so confirm delivery is free in the basket.",
+  "url": "https://www.techradar.com/uk/coupons/overclockers",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Overclockers",
+  "tag": "Gift card",
+  "title": "£15 Amazon gift card on £1,200+ orders",
+  "detail": "Buy through TechRadar's link and spend £1,200 or more in one order (after discounts) to get a £15 Amazon gift card. You have to opt in to marketing emails, and using another code on the same order voids it. Runs until 31 January 2027.",
+  "url": "https://www.techradar.com/uk/coupons/overclockers",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Overclockers",
+  "tag": "Cashback site",
+  "title": "1% via TopCashback",
+  "detail": "TopCashback pays 1% on monitors at Overclockers; the 2% headline rate only covers PC systems and a few accessory brands. Codes TopCashback doesn't list will void the cashback.",
+  "url": "https://www.topcashback.co.uk/overclockers/",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Box",
+  "tag": "Code",
+  "title": "£10 off orders over £200",
+  "detail": "Code Extra10Off takes £10 off Box orders over £200 until 30 December 2026. One per customer and one per order.",
+  "url": "https://www.topcashback.co.uk/box/",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Box",
+  "tag": "Cashback site",
+  "title": "2% via TopCashback",
+  "detail": "TopCashback pays a flat 2% at Box, worked out on the price without VAT or delivery. Codes TopCashback doesn't list may void the cashback.",
+  "url": "https://www.topcashback.co.uk/box/",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Ebuyer",
+  "tag": "Cashback site",
+  "title": "3% via TopCashback Plus",
+  "detail": "Scrimpr's daily check (26 December) still has TopCashback at 3% on Ebuyer orders on its £5-a-year Plus membership, down from 10% before 30 November. The rate moves often, so check it on the day.",
+  "url": "https://scrimpr.co.uk/cashback/ebuyer/",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Argos",
+  "tag": "Cashback site",
+  "title": "Up to 20% via TopCashback (Quidco up to 18%)",
+  "detail": "Scrimpr shows TopCashback at up to 20% (on its £5-a-year Plus membership) and Quidco at up to 18%. Both vary by what you buy and no monitor rate is shown, so expect less than the headline. Rakuten lists up to 11.25%, capped at £40.",
+  "url": "https://scrimpr.co.uk/cashback/argos/",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Dell UK",
+  "tag": "Price guarantee",
+  "title": "Price drop refund until 15 January 2027",
+  "detail": "PCs and accessories bought on Dell UK between 1 November and 29 December 2026 get an extended price guarantee until 15 January 2027 (or 30 days from invoice, whichever is later), so you can claim the difference if Alienware monitors drop further. Check that monitors count before you rely on it.",
+  "url": "https://www.dell.com/en-uk",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Dell UK",
+  "tag": "Code",
+  "title": "20% off a monitor bought with a PC",
+  "detail": "Dell's PROMO20 code takes 20% off monitors and accessories, but only when they're bought together with a Dell or Alienware system. It doesn't work on a monitor bought alone. Shown as valid until 31 January 2027.",
+  "url": "https://www.dell.com/en-uk/lp/dell-coupons-codes",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Dell UK",
+  "tag": "Student",
+  "title": "Up to 10% student discount, including monitors",
+  "detail": "Students aged 16+ who verify through Dell Rewards (via SheerID) get up to 10% off in the basket at Dell.co.uk, with an Alienware monitor among the products shown. It works on sale prices but not with voucher codes or cashback sites.",
+  "url": "https://www.dell.com/en-gb/lp/students",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Scan",
+  "tag": "Sale",
+  "title": "Festive Sale on, returns to 10 January",
+  "detail": "Scan's Festive Sale is still on. Unopened items bought since 16 November can be returned until 10 January 2027. Monitor cuts include the 27-inch ASUS ROG Strix XG27AQDMGR OLED at £338.99 (was £428.99).",
+  "url": "https://scan.co.uk/boxing-day-january-sale",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "Scan",
+  "tag": "Tip",
+  "title": "No live codes, but PayPal works",
+  "detail": "Voucher sites show no working Scan codes; discounts are usually already in the price. Scan takes PayPal Pay Later, which can qualify for the £15 PayPal offer above.",
+  "url": "https://www.savoo.co.uk/brands/scan-discount-codes",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Laptops Direct",
+  "tag": "Code",
+  "title": "Up to £50 off LG monitors with a code",
+  "detail": "Codes shown on Laptops Direct's own listings: 50LG takes £50 off the 27GM950B, 32GX870A, 32GX870B and 39GX900A; LG40 takes £40 off the 32GX850A; 15LG takes £15 off the 34G600A. Prices on this page don't include the codes. No end date is shown and we haven't tested them at checkout. A code may void cashback.",
+  "url": "https://www.laptopsdirect.co.uk/ct/monitors-and-projectors/monitors",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Laptops Direct",
+  "tag": "Cashback site",
+  "title": "Up to 10% via TopCashback (Quidco 7.5–8%)",
+  "detail": "TopCashback has paid up to 10% since 17 December (on its £5-a-year Plus membership; rates run from 2%). Quidco shows 7.5% for free members and 8% on Premium. Still the same on 26 December, but rates have moved a lot this autumn, so check on the day.",
+  "url": "https://scrimpr.co.uk/cashback/laptops-direct/",
+  "checked": "2026-12-26"
+ },
+ {
+  "shop": "John Lewis",
+  "tag": "Cashback site",
+  "title": "Up to 10% via Quidco (TopCashback 5%)",
+  "detail": "Quidco has raised its John Lewis rate to up to 10% (checked 24 December), with TopCashback at up to 5% on its £5-a-year Plus membership. Both start at 0.5% depending on what you buy, so treat it as a possible bonus on a monitor rather than a given.",
+  "url": "https://scrimpr.co.uk/cashback/john-lewis/",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Acer Store",
+  "tag": "Sale",
+  "title": "Christmas deals until 5 January",
+  "detail": "Acer's own store has a Christmas sale running until 9am on 5 January 2027, while stock lasts. The Predator X27U F5 OLED is £599.99 (was £649.99) and the X27U W3 OLED is £349.99 (was £399.99).",
+  "url": "https://store.acer.com/en-gb/monitors",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Acer Store",
+  "tag": "Student",
+  "title": "15% student and youth discount",
+  "detail": "Students and young people can get 15% off Acer orders after verifying their status. Tom's Guide shows the student offer running to 31 December 2026. Worth checking against the sale price on Predator monitors.",
+  "url": "https://www.tomsguide.com/uk/coupons/acer-uk",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Acer Store",
+  "tag": "Gift card",
+  "title": "£10 Amazon gift card on £240+ orders",
+  "detail": "Order from Acer through Tom's Guide and sign up to its newsletter to get a £10 Amazon gift card on orders over £240. Runs until 11 February 2027.",
+  "url": "https://www.tomsguide.com/uk/coupons/acer-uk",
+  "checked": "2026-12-24"
+ },
+ {
+  "shop": "Samsung UK",
+  "tag": "Student",
+  "title": "Student and youth discount on Odyssey monitors",
+  "detail": "Samsung's Student & Youth Store is open to students and anyone aged 16–26 after verifying. Its page lists up to 25% off Odyssey gaming monitors, but the rate changes between promotions, so compare the final price with this page before buying.",
+  "url": "https://www.samsung.com/uk/students-offers/",
+  "checked": "2026-12-24"
+ }
+]

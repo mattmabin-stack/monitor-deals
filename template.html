@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Monitor Deals – Gaming Monitor Price Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fc;
+    --bg2:#ffffff;
+    --panel:#ffffff;
+    --panel2:#f7faff;
+    --line:#dbe4f2;
+    --neon:#0096e0;
+    --neon2:#2b5cff;
+    --neon-soft:rgba(0,150,224,.12);
+    --glow:0 0 0 1px rgba(0,150,224,.18),0 8px 24px rgba(0,150,224,.28);
+    --text:#0b1730;
+    --muted:#5a6a86;
+    --green:#0fa968;
+    --amber:#c27c0e;
+    --pink:#e0249a;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Space Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* grid + glow backdrop */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%,rgba(0,150,255,.16),transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 100%,rgba(0,212,255,.08),transparent 60%),
+      var(--bg);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(0,110,220,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,110,220,.07) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+
+
+  /* ---------- refresh button ---------- */
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .refresh{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 inherit;font-family:inherit;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,var(--neon2),var(--neon));border:0;border-radius:999px;padding:9px 14px 9px 12px;
+    box-shadow:0 6px 18px -8px rgba(0,120,230,.8);transition:transform .15s ease,box-shadow .15s ease}
+  .refresh:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(0,120,230,.9)}
+  .refresh:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+  .refresh svg{width:16px;height:16px;flex:none}
+  .refresh small{font-family:var(--mono);font-weight:400;font-size:10.5px;opacity:.85;letter-spacing:.04em}
+  .refresh.spin svg{animation:rf-spin .7s linear infinite}
+  @keyframes rf-spin{to{transform:rotate(360deg)}}
+  @media (max-width:640px){.refresh small,.region{display:none}.refresh{padding:9px 12px}}
+
+  /* ---------- load intro: logo flies to the top left ---------- */
+  #intro{position:fixed;inset:0;z-index:200;display:none;pointer-events:auto;cursor:pointer;
+    background:radial-gradient(circle at 50% 45%,#ffffff 0%,#eef5ff 60%,#e3eefc 100%)}
+  html.intro-on #intro{display:block}
+  html.intro-on header .logo-mark{visibility:hidden}
+  #intro.out{transition:opacity .5s ease .25s;opacity:0}
+  .intro-mark{position:fixed;margin:0;transform-origin:0 0;will-change:transform;z-index:2}
+  .intro-mark.fly{transition:transform .75s cubic-bezier(.7,0,.2,1)}
+  .intro-mark .scan{position:absolute;left:3px;right:3px;top:3px;height:2px;background:var(--neon);box-shadow:0 0 6px var(--neon);
+    animation:intro-scan .9s ease-in-out infinite alternate;opacity:.9}
+  .intro-mark.fly .scan{opacity:0;transition:opacity .2s}
+  @keyframes intro-scan{to{top:calc(100% - 5px)}}
+  .intro-text{position:fixed;left:0;right:0;text-align:center;animation:intro-up .6s ease both .15s}
+  .intro-text b{display:block;font-size:clamp(26px,4.5vw,40px);letter-spacing:-.01em;color:var(--text)}
+  .intro-text small{display:block;margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--neon)}
+  .intro-bar{width:180px;height:3px;border-radius:3px;margin:18px auto 0;background:rgba(0,150,224,.15);overflow:hidden}
+  .intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon2),var(--neon));animation:intro-bar 1s ease-out forwards .2s}
+  #intro.go .intro-text{transition:opacity .25s ease,transform .25s ease;opacity:0;transform:translateY(-8px)}
+  @keyframes intro-up{from{opacity:0;transform:translateY(10px)}}
+  @keyframes intro-bar{to{width:100%}}
+  html.intro-on body > *:not(#intro):not(header){opacity:0}
+  html.intro-done body > *:not(#intro):not(header){animation:page-in .6s ease both}
+  @keyframes page-in{from{opacity:0;transform:translateY(14px)}}
+  @media (prefers-reduced-motion:reduce){#intro{display:none!important}html.intro-on body > *{opacity:1!important}html.intro-done body > *{animation:none!important}}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+  .logo-mark{
+    width:38px;height:28px;border:2px solid var(--neon);border-radius:4px;position:relative;
+    box-shadow:var(--glow);
+  }
+  .logo-mark::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:2px;background:var(--neon);transform:translateX(-50%);box-shadow:var(--glow)}
+  .logo-mark::before{content:"";position:absolute;inset:4px;background:linear-gradient(135deg,var(--neon-soft),transparent)}
+  .logo span{font-size:18px}
+  .logo small{display:block;font-family:var(--mono);font-size:10px;color:var(--neon);letter-spacing:.2em;font-weight:400}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--neon)}
+  .region{
+    font-family:var(--mono);font-size:12px;padding:6px 12px;border:1px solid var(--neon);
+    color:var(--neon);border-radius:999px;box-shadow:inset 0 0 10px var(--neon-soft)
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 40px;text-align:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;
+    color:var(--neon);text-transform:uppercase;margin-bottom:20px
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{
+    font-size:clamp(38px,6vw,76px);line-height:1.02;font-weight:700;letter-spacing:-.03em;
+  }
+  h1 .glow{
+    color:var(--neon);
+    text-shadow:0 0 18px rgba(0,212,255,.7),0 0 48px rgba(0,212,255,.35);
+  }
+  .hero p{max-width:620px;margin:20px auto 0;color:var(--muted);font-size:17px;line-height:1.6}
+  .stats{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .stat{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:12px;padding:14px 22px;min-width:150px;text-align:left
+  }
+  .stat b{display:block;font-family:var(--mono);font-size:24px;color:var(--neon);text-shadow:0 0 12px rgba(0,212,255,.5)}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+
+  /* ---------- filters ---------- */
+  .filters{
+    position:sticky;top:68px;z-index:40;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:14px;
+    padding:16px;margin:24px 0 18px;
+    display:grid;grid-template-columns:repeat(4,1fr) 1.1fr 1fr auto;gap:12px;align-items:end;
+  }
+  .f label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  select{
+    width:100%;appearance:none;background:var(--bg2);color:var(--text);
+    border:1px solid var(--line);border-radius:8px;padding:10px 32px 10px 12px;font:500 14px var(--sans);
+    background-image:linear-gradient(45deg,transparent 50%,var(--neon) 50%),linear-gradient(135deg,var(--neon) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;
+    cursor:pointer;transition:border-color .2s,box-shadow .2s;
+  }
+  select:hover,select:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px var(--neon-soft)}
+  .seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .seg button{
+    flex:1;background:none;border:0;color:var(--muted);font:600 13px var(--sans);padding:8px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;
+  }
+  .seg button.on{background:var(--neon);color:#001018;box-shadow:var(--glow)}
+  .clear{
+    background:none;border:1px solid var(--line);color:var(--muted);font:600 13px var(--sans);
+    padding:10px 16px;border-radius:8px;cursor:pointer;white-space:nowrap
+  }
+  .clear:hover{border-color:var(--pink);color:var(--pink)}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px;font-size:13px;color:var(--muted)}
+  .meta .count{font-family:var(--mono);color:var(--text)}
+  .meta .count b{color:var(--neon)}
+  .meta a{color:var(--neon);border-bottom:1px dashed var(--neon)}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding-bottom:40px}
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--panel2) 0%,var(--panel) 100%);
+    border:1px solid var(--line);border-radius:16px;padding:20px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:16px;padding:1px;pointer-events:none;
+    background:linear-gradient(135deg,var(--neon),transparent 40%,transparent 60%,var(--neon2));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 18px 50px -20px rgba(0,212,255,.55)}
+  .card:hover::before{opacity:1}
+  .card.featured{border-color:rgba(0,212,255,.45);box-shadow:inset 0 0 40px rgba(0,212,255,.06)}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:24px;margin-bottom:14px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+  .tag.feat{background:var(--neon);color:#001018;box-shadow:0 0 12px rgba(0,212,255,.6)}
+  .tag.best{color:var(--amber);border:1px solid rgba(255,192,77,.5);background:rgba(255,192,77,.08)}
+  .tag.rec{color:var(--green);border:1px solid rgba(56,255,176,.45);background:rgba(56,255,176,.07)}
+  .tag.sim{color:var(--muted);border:1px solid var(--line)}
+  .off{
+    font-family:var(--mono);font-weight:700;font-size:13px;color:#001018;background:var(--green);
+    padding:4px 8px;border-radius:6px;box-shadow:0 0 14px rgba(56,255,176,.45);white-space:nowrap
+  }
+  .off.value{background:none;color:var(--neon);border:1px solid var(--neon);box-shadow:none}
+
+
+  /* monitor illustration (SVG, drawn to scale) */
+  .mon-wrap{position:relative;margin:-4px -6px 10px}
+  .mon{display:block;width:100%;height:auto;overflow:visible;transition:transform .25s ease}
+  .card:hover .mon{transform:translateY(-3px)}
+  .mon-lab{font-family:var(--mono);fill:rgba(235,244,255,.85);letter-spacing:.06em}
+  .mon-hz{font-family:var(--mono);font-weight:700;fill:#5fe3ff;filter:drop-shadow(0 0 6px rgba(0,212,255,.85))}
+  .mon-size{font-family:var(--mono);font-size:13px;fill:var(--muted)}
+  .colhead .mon-wrap{margin:0 0 8px}
+  .colhead .mon{width:240px;max-width:none}
+  .dotw-mon{margin:0}
+  .dotw-mon .pct{position:absolute;right:10px;top:6px;z-index:1;font-family:var(--mono);font-weight:700;font-size:15px;color:#001018;background:var(--green);padding:6px 10px;border-radius:8px}
+  @media (prefers-reduced-motion:reduce){.mon{transition:none}.card:hover .mon{transform:none}}
+  /* monitor illustration */
+  .screen{
+    height:110px;border-radius:8px;margin-bottom:16px;position:relative;
+    background:
+      radial-gradient(circle at 30% 30%,rgba(0,212,255,.35),transparent 55%),
+      radial-gradient(circle at 75% 70%,rgba(47,123,255,.35),transparent 55%),
+      #020409;
+    border:2px solid #1d2b49;overflow:hidden;
+  }
+  .screen.ultra{height:96px}
+  .screen::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);
+  }
+  .screen .hz{
+    position:absolute;right:10px;bottom:8px;font-family:var(--mono);font-size:22px;font-weight:700;
+    color:var(--neon);text-shadow:0 0 14px rgba(0,212,255,.9);z-index:1
+  }
+  .screen .hz small{font-size:11px;opacity:.7;margin-left:2px}
+  .screen .res{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:10px;color:rgba(230,241,255,.6);z-index:1;letter-spacing:.1em}
+
+  .brand{font-family:var(--mono);font-size:11px;color:var(--neon);letter-spacing:.16em}
+  .model{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:2px 0 12px}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  .spec{background:#f3f7fd;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px}
+  .spec i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .note{
+    font-size:12px;line-height:1.45;color:#8a5a00;background:rgba(255,192,77,.07);
+    border-left:2px solid var(--amber);padding:8px 10px;border-radius:0 6px 6px 0;margin-bottom:12px
+  }
+  .links{display:flex;align-items:center;gap:14px;font-size:12px;margin-bottom:14px}
+  .links a{color:var(--muted)}
+  .links a:hover{color:var(--neon)}
+
+  .price-row{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+  .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .now{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--text);text-shadow:0 0 18px rgba(0,212,255,.35)}
+  .now .cond{font-size:11px;color:var(--muted);font-weight:400;margin-right:6px;letter-spacing:.1em;vertical-align:middle}
+  .was{font-family:var(--mono);font-size:14px;color:var(--muted);text-decoration:line-through}
+  .used{font-size:12px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+  .used b{color:var(--text)}
+  .fetched{font-size:11px;color:#7b8aa3;margin-top:4px}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;
+    padding:12px;border-radius:10px;font-weight:700;font-size:14px;letter-spacing:.02em;
+    background:linear-gradient(90deg,var(--neon2),var(--neon));color:#00111c;
+    box-shadow:0 0 0 rgba(0,212,255,0);transition:box-shadow .25s,transform .15s;
+  }
+  .cta:hover{box-shadow:var(--glow)}
+  .cta:active{transform:scale(.98)}
+  .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-family:var(--mono)}
+
+  /* ---------- tip + footer ---------- */
+  .tip{
+    margin:20px 0 56px;padding:34px;border-radius:18px;text-align:center;
+    background:linear-gradient(135deg,rgba(0,212,255,.12),rgba(47,123,255,.06));
+    border:1px solid rgba(0,212,255,.35);position:relative;overflow:hidden
+  }
+  .tip h3{font-size:24px;margin-bottom:8px}
+  .tip p{color:var(--muted)}
+  .tip a{color:var(--neon);font-family:var(--mono);text-shadow:0 0 10px rgba(0,212,255,.6)}
+  .disclaimer{font-size:12px;color:#7b8aa3;line-height:1.6;max-width:900px;margin:0 auto 40px;text-align:center}
+  footer{border-top:1px solid var(--line);padding:36px 0 120px;background:#ffffff}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--neon);text-transform:uppercase;margin-bottom:12px}
+  .foot ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+  .foot a:hover{color:var(--neon)}
+  .copy{margin-top:28px;font-size:12px;color:#7b8aa3;font-family:var(--mono)}
+
+  /* ---------- compare ---------- */
+  .cmp-btn{
+    display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;
+    font:600 12px var(--sans);color:var(--muted);background:var(--bg2);
+    border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin-left:auto;transition:all .2s;
+  }
+  .cmp-btn .box{width:13px;height:13px;border:1.5px solid currentColor;border-radius:3px;display:grid;place-items:center;font-size:10px;line-height:1}
+  .cmp-btn:hover{color:var(--neon);border-color:var(--neon)}
+  .cmp-btn.on{color:#001018;background:var(--neon);border-color:var(--neon);box-shadow:var(--glow)}
+  .cmp-btn.on .box::after{content:"✓"}
+  .cmp-btn.disabled{opacity:.4;cursor:not-allowed}
+  .card.selected{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 30px -6px rgba(0,212,255,.5)}
+
+  .tray{
+    position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:80;
+    width:min(960px,calc(100% - 24px));
+    background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+    border:1px solid var(--neon);border-radius:16px;padding:12px 14px;
+    box-shadow:0 0 0 1px rgba(0,212,255,.2),0 20px 60px -10px rgba(0,212,255,.45);
+    display:flex;align-items:center;gap:12px;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .tray.show{transform:translate(-50%,0)}
+  .tray-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--neon);text-transform:uppercase;white-space:nowrap}
+  .slots{display:flex;gap:8px;flex:1;overflow-x:auto}
+  .slot{
+    flex:1;min-width:130px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;
+  }
+  .slot small{display:block;font-family:var(--mono);font-size:9px;color:var(--neon);letter-spacing:.14em}
+  .slot > div{min-width:0}
+  .slot b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .slot.empty{border-style:dashed;color:#9aa8bf;justify-content:center;font-size:12px}
+  .slot .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
+  .slot .x:hover{color:var(--pink)}
+  .tray .go{
+    background:linear-gradient(90deg,var(--neon2),var(--neon));color:#00111c;border:0;border-radius:10px;
+    padding:12px 18px;font:700 14px var(--sans);cursor:pointer;white-space:nowrap
+  }
+  .tray .go:disabled{opacity:.4;cursor:not-allowed}
+  .tray .go:not(:disabled):hover{box-shadow:var(--glow)}
+  .tray .reset{background:none;border:0;color:var(--muted);font:600 12px var(--sans);cursor:pointer}
+  .tray .reset:hover{color:var(--pink)}
+
+  .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(11,23,48,.45);backdrop-filter:blur(8px)}
+  .modal.open{display:block;animation:fade .2s}
+  @keyframes fade{from{opacity:0}}
+  .sheet{
+    position:absolute;inset:24px;background:var(--bg);border:1px solid var(--neon);border-radius:18px;
+    box-shadow:0 0 60px -10px rgba(0,212,255,.45);display:flex;flex-direction:column;overflow:hidden
+  }
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .sheet-head h2{font-size:20px;letter-spacing:-.01em}
+  .sheet-head h2 span{color:var(--neon);text-shadow:0 0 12px rgba(0,212,255,.6)}
+  .head-actions{display:flex;align-items:center;gap:16px}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+  .toggle input{display:none}
+  .toggle .sw{width:34px;height:18px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+  .toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--text);transition:transform .2s}
+  .toggle input:checked + .sw{background:var(--neon);box-shadow:var(--glow)}
+  .toggle input:checked + .sw::after{transform:translateX(16px);background:#001018}
+  .close{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer}
+  .close:hover{border-color:var(--pink);color:var(--pink)}
+  .sheet-body{overflow:auto;flex:1}
+  table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:720px}
+  .cmp th,.cmp td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+  .cmp td{border-left:1px solid var(--line)}
+  .cmp tbody th{
+    position:sticky;left:0;z-index:2;background:var(--bg2);width:190px;min-width:160px;
+    font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)
+  }
+  .cmp thead th{position:sticky;top:0;z-index:3;background:var(--bg2);border-left:1px solid var(--line);padding:16px 14px}
+  .cmp thead th:first-child{left:0;z-index:4;border-left:0}
+  .cmp tr.group th{
+    background:linear-gradient(90deg,rgba(0,212,255,.16),transparent);color:var(--neon);font-size:11px;letter-spacing:.2em;padding:9px 14px
+  }
+  .cmp tr.group td{background:linear-gradient(90deg,rgba(0,212,255,.06),transparent)}
+  .cmp tbody tr:not(.group):hover td,.cmp tbody tr:not(.group):hover th{background:rgba(0,212,255,.05)}
+  .cmp td.best{padding-right:52px;color:var(--neon);font-weight:700;background:rgba(0,212,255,.07);position:relative}
+  .cmp td.best::after{
+    content:"BEST";position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;
+    color:#001018;background:var(--neon);padding:2px 5px;border-radius:3px;box-shadow:0 0 10px rgba(0,212,255,.6)
+  }
+  .cmp td.dash{color:#9aa8bf}
+  .cmp tr.same{opacity:1}
+  .diff-only .cmp tr.same{display:none}
+  .colhead .brand{margin-bottom:2px}
+  .colhead .model{font-size:17px;margin:0 0 10px}
+  .colhead .screen{height:74px;margin-bottom:10px}
+  .colhead .now{font-size:24px}
+  .colhead .row{display:flex;gap:8px;margin-top:10px}
+  .colhead .cta{margin-top:0;flex:1;padding:9px;font-size:13px}
+  .colhead .rm{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:0 10px;cursor:pointer}
+  .colhead .rm:hover{color:var(--pink);border-color:var(--pink)}
+  .cmp a.lnk{color:var(--neon);border-bottom:1px dashed var(--neon)}
+  .legend{font-size:12px;color:var(--muted);padding:12px 22px;border-top:1px solid var(--line);background:var(--bg2)}
+  .legend b{color:var(--neon)}
+  body.lock{overflow:hidden}
+
+  @media (max-width:1100px){
+    .filters{grid-template-columns:repeat(3,1fr);position:static}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .filters{grid-template-columns:1fr 1fr}
+    .clear{grid-column:1/-1}
+    .hero{padding:48px 0 24px}
+  }
+
+  /* ---------- v3 additions ---------- */
+  .filters{grid-template-columns:1.6fr repeat(5,1fr);position:relative;top:auto}
+  .filters .row2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr auto;gap:12px;align-items:end}
+  .search{position:relative}
+  .search input{
+    width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;
+    padding:10px 12px 10px 34px;font:500 14px var(--sans);transition:border-color .2s,box-shadow .2s
+  }
+  .search input:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px var(--neon-soft)}
+  .search::before{content:"⌕";position:absolute;left:12px;bottom:9px;color:var(--neon);font-size:16px}
+  .range{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  .range input{flex:1;accent-color:var(--neon)}
+  .range output{font-family:var(--mono);font-size:13px;color:var(--neon);min-width:62px;text-align:right}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+  .chip.cur{color:#6b46c1;border-color:rgba(160,120,255,.5);background:rgba(160,120,255,.08)}
+  .chip.amz{color:#a35c00;border-color:rgba(255,170,60,.5);background:rgba(255,170,60,.07)}
+  .tag.no{color:var(--pink);border:1px solid rgba(255,79,216,.45);background:rgba(255,79,216,.07)}
+  .others{font-size:12px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+  .others a{color:var(--text);border-bottom:1px dashed var(--line)}
+  .others a:hover{color:var(--neon);border-color:var(--neon)}
+  .est{font-size:11px;color:var(--amber);font-family:var(--mono);letter-spacing:.06em;margin-top:4px}
+  .stars{color:var(--amber);font-size:12px;margin-top:4px}
+  .stars span{color:var(--muted);font-family:var(--mono);font-size:11px}
+  .oos{font-family:var(--mono);font-size:10px;color:var(--pink);letter-spacing:.1em;margin-left:6px}
+  .more-wrap{display:flex;justify-content:center;padding:6px 0 40px}
+  .more{
+    background:none;border:1px solid var(--neon);color:var(--neon);font:700 14px var(--sans);padding:13px 28px;border-radius:12px;cursor:pointer;
+    box-shadow:inset 0 0 18px var(--neon-soft)
+  }
+  .more:hover{box-shadow:var(--glow);background:var(--neon-soft)}
+  .src-note{font-size:12px;color:var(--muted);text-align:center;margin:-20px 0 30px}
+  @media (max-width:1100px){.filters .row2{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.filters .row2{grid-template-columns:1fr}}
+
+  .cheapest{font-size:12px;color:var(--green);margin-top:6px;font-family:var(--mono)}
+  .cheapest b{color:var(--text)}
+
+  /* ---------- savings ---------- */
+  .save{margin:10px 0 56px}
+  .save-head{text-align:center;margin-bottom:24px}
+  .save-head h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
+  .save-head .glow{color:var(--neon);text-shadow:0 0 18px rgba(0,212,255,.6)}
+  .save-head p{color:var(--muted);margin-top:8px}
+  .save-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .save-card{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .save-card:hover{border-color:var(--neon);box-shadow:0 12px 40px -18px rgba(0,212,255,.6);transform:translateY(-2px)}
+  .save-top{display:flex;justify-content:space-between;align-items:center}
+  .save-shop{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--neon);text-transform:uppercase}
+  .save-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;color:var(--green);border:1px solid rgba(56,255,176,.45);background:rgba(56,255,176,.07)}
+  .save-card h4{font-size:16px}
+  .save-card p{font-size:13px;line-height:1.5;color:var(--muted);flex:1}
+  .save-src{font-family:var(--mono);font-size:10.5px;color:#7b8aa3}
+  .extra{display:block;font-size:11.5px;color:var(--amber);margin-top:4px;font-family:var(--mono)}
+  .extra:hover{text-decoration:underline}
+  .disclaimer a{color:var(--neon)}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:8px;margin:28px 0 -8px;border-bottom:1px solid var(--line)}
+  .tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 15px var(--sans);padding:12px 16px;cursor:pointer;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+  .tab span{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  .tab:hover{color:var(--text)}
+  .tab.on{color:var(--neon);border-bottom-color:var(--neon);text-shadow:0 0 12px rgba(0,212,255,.5)}
+  .tab.on span{color:#001018;background:var(--neon);border-color:var(--neon)}
+  .tab:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+  .new-intro{margin-top:20px;padding:12px 16px;border:1px solid rgba(255,79,216,.4);background:rgba(255,79,216,.06);border-radius:10px;font-size:13px;color:var(--muted)}
+  .new-intro b{color:var(--pink)}
+  .tag.new{color:#001018;background:var(--pink);box-shadow:0 0 12px rgba(255,79,216,.55)}
+
+  /* ---------- light theme refinements ---------- */
+  .now,.stat b,.tab.on,.save-head .glow{text-shadow:none}
+  h1 .glow{text-shadow:0 0 28px rgba(0,150,224,.35)}
+  .off,.cta,.tray .go,.seg button.on,.cmp-btn.on,.tab.on span,.tag.new,.tag.feat,.cmp td.best::after{color:#fff}
+  .off.value{color:var(--neon)}
+  .card{box-shadow:0 1px 2px rgba(11,23,48,.04),0 6px 18px -10px rgba(11,23,48,.12)}
+  .card:hover{box-shadow:0 18px 44px -18px rgba(0,120,220,.45)}
+  .stat,.filters,.save-card{box-shadow:0 6px 18px -12px rgba(11,23,48,.15)}
+  header{box-shadow:0 1px 0 var(--line)}
+  .note{background:rgba(194,124,14,.08)}
+  .tag.best{background:rgba(194,124,14,.08);border-color:rgba(194,124,14,.4)}
+  .tag.rec{background:rgba(15,169,104,.08);border-color:rgba(15,169,104,.4)}
+  .chip.cur{background:rgba(107,70,193,.07);border-color:rgba(107,70,193,.35)}
+  .cheapest{color:var(--green)}
+  .tray{box-shadow:0 0 0 1px rgba(0,150,224,.25),0 20px 50px -12px rgba(11,23,48,.35)}
+  .sheet{box-shadow:0 30px 80px -20px rgba(11,23,48,.45)}
+  .more{box-shadow:none}
+  /* ---------- deal of the week ---------- */
+  .dotw{margin:6px 0 10px}
+  .dotw-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .dotw-label span{font-weight:700;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .dotw-label span i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--neon2),var(--neon));color:#fff;font-size:15px;box-shadow:var(--glow)}
+  .dotw-label small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .dotw-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;
+    background:linear-gradient(135deg,#ffffff 0%,#eef6ff 100%);border:1px solid rgba(0,150,224,.35);border-radius:22px;padding:clamp(18px,3vw,34px);
+    box-shadow:0 30px 70px -36px rgba(0,110,220,.55)}
+  .dotw-screen{height:clamp(200px,24vw,300px);border-radius:14px;position:relative;overflow:hidden;border:3px solid #1d2b49;
+    background:radial-gradient(circle at 28% 30%,rgba(0,212,255,.55),transparent 55%),radial-gradient(circle at 75% 72%,rgba(47,123,255,.55),transparent 55%),#020409;
+    box-shadow:0 26px 40px -24px rgba(11,23,48,.6)}
+  .dotw-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+  .dotw-screen .hz{position:absolute;right:18px;bottom:12px;font-family:var(--mono);font-size:clamp(40px,5vw,64px);font-weight:700;color:#00d4ff;text-shadow:0 0 22px rgba(0,212,255,.9);z-index:1;line-height:1}
+  .dotw-screen .hz small{font-size:.35em;opacity:.75;margin-left:4px}
+  .dotw-screen .res{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:12px;color:rgba(230,241,255,.7);letter-spacing:.1em;z-index:1}
+  .dotw-screen .pct{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;background:var(--green);padding:6px 10px;border-radius:8px}
+  .dotw-stand{width:26%;height:14px;margin:0 auto;background:linear-gradient(#c9d4e6,#aebbd2);border-radius:0 0 8px 8px}
+  .dotw-info .brand{font-size:12px}
+  .dotw-info h2{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 12px}
+  .dotw-why{color:var(--muted);font-size:15.5px;line-height:1.55;margin-bottom:14px}
+  .dotw-why b{color:var(--text)}
+  .dotw-specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .dotw-specs span{font-size:12.5px;padding:5px 9px;border-radius:7px;background:#fff;border:1px solid var(--line)}
+  .dotw-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .dotw-price .big{font-family:var(--mono);font-weight:700;font-size:clamp(36px,4.2vw,52px);line-height:1;color:var(--text)}
+  .dotw-price .was{font-size:17px}
+  .dotw-price .save{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--green);background:rgba(15,169,104,.1);border:1px solid rgba(15,169,104,.35);padding:4px 9px;border-radius:999px}
+  .dotw-shops{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:10px 0 18px;line-height:1.7}
+  .dotw-shops b{color:var(--green)}
+  .dotw-shops a{color:var(--text);border-bottom:1px dashed var(--line)}
+  .dotw-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .dotw-actions .cta{margin:0;padding:14px 22px;font-size:15px;flex:0 1 auto}
+  .dotw-actions .cmp-btn{margin:0;padding:12px 14px;font-size:13px}
+  .dotw-actions .lnk2{font-size:13px;color:var(--muted)}
+  .dotw-actions .lnk2:hover{color:var(--neon)}
+  @media (max-width:820px){.dotw-card{grid-template-columns:1fr}}
+
+  /* ---------- reviews ---------- */
+  .revs{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12.5px}
+  .revs summary{cursor:pointer;padding:7px 10px;white-space:nowrap;font-weight:600;list-style:none;display:flex;gap:6px;align-items:baseline}
+  .revs summary::-webkit-details-marker{display:none}
+  .revs summary::before{content:"★";color:var(--amber)}
+  .revs summary span{font-weight:400;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .revs[open] summary{border-bottom:1px solid var(--line)}
+  .revs ul{list-style:none;margin:0;padding:6px 10px 8px;display:grid;gap:4px}
+  .revs li{display:flex;justify-content:space-between;gap:8px}
+  .revs li a{color:var(--neon)}
+  .revs li a:hover{text-decoration:underline}
+  .revs li em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--green);white-space:nowrap}
+  .revs-find{display:inline-block;margin:0 0 12px;font-size:12px;color:var(--muted)}
+  .revs-find:hover{color:var(--neon)}
+  .dotw-revs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+  .dotw-revs a{font-size:12.5px;padding:5px 9px;border-radius:7px;background:#fff;border:1px solid rgba(194,124,14,.35);color:var(--text)}
+  .dotw-revs a b{color:var(--amber)}
+  .dotw-revs a:hover{border-color:var(--neon)}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on');</script>
+<div id="intro" aria-hidden="true">
+  <div class="logo-mark intro-mark" id="intro-mark"><span class="scan"></span></div>
+  <div class="intro-text" id="intro-text"><b>UK Monitor Deals</b><small>CHECKING UK PRICES</small><div class="intro-bar"><i></i></div></div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <div class="logo-mark"></div>
+      <div><span>UK Monitor Deals</span><small>PRICE TRACKER</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#deals">Deals</a>
+      <a href="#new">New</a>
+      <a href="#save">Ways to Save</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <div class="nav-right">
+      <div class="region">🇬🇧 UK · GBP £</div>
+      <button type="button" class="refresh" id="refresh" aria-label="Refresh prices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        <span>Refresh</span><small id="refresh-when"></small>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> <span id="upd">UK price tracking</span></div>
+    <h1>Gaming Monitor <span class="glow">Deals</span></h1>
+    <p>Hundreds of gaming monitors from every major brand, price-checked every day across the big UK retailers and brand stores so you always see the cheapest. Full specs, expert reviews from RTINGS, Tom's Hardware, TFTCentral, Monitors Unboxed and more, and side-by-side comparisons.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-count">0</b><span>Monitors</span></div>
+      <div class="stat"><b id="s-brands">0</b><span>Brands</span></div>
+      <div class="stat"><b id="s-shops">0</b><span>UK retailers</span></div>
+      <div class="stat"><b id="s-max">0%</b><span>Biggest discount</span></div>
+      <div class="stat"><b id="s-from">£0</b><span>Prices from</span></div>
+    </div>
+  </section>
+
+  <section class="dotw" id="dotw" hidden>
+    <div class="dotw-label"><span><i>★</i>Deal of the week</span><small id="dotw-date"></small></div>
+    <div class="dotw-card" id="dotw-card"></div>
+  </section>
+
+  <section id="deals">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="all" role="tab">All monitors <span id="t-all"></span></button>
+      <button class="tab" data-tab="new" role="tab">New monitors <span id="t-new"></span></button>
+    </div>
+    <div class="new-intro" id="new-intro" hidden>
+      <b>What counts as new:</b> monitors the twice-weekly update has just found (dated), models built on 2026 panels, and the 30 most recent arrivals at Currys. Newest first. All the filters still work.
+    </div>
+    <div class="filters">
+      <div class="f search"><label>Search</label><input id="f-q" type="search" placeholder="e.g. OLED 27, AW2725D, ROG…" autocomplete="off"></div>
+      <div class="f"><label>Brand</label><select id="f-brand"></select></div>
+      <div class="f"><label>Panel Type</label><select id="f-panel"></select></div>
+      <div class="f"><label>Resolution</label><select id="f-res"></select></div>
+      <div class="f"><label>Refresh Rate</label><select id="f-hz"></select></div>
+      <div class="f"><label>Size</label><select id="f-size"></select></div>
+      <div class="row2">
+        <div class="f"><label>Retailer</label>
+          <select id="f-shop"></select>
+        </div>
+        <div class="f"><label>Sort By</label>
+          <select id="f-sort">
+            <option value="featured">Featured</option>
+            <option value="price">Price (lowest first)</option>
+            <option value="price-d">Price (highest first)</option>
+            <option value="discount">Biggest discount</option>
+            <option value="spread">Biggest saving vs other shops</option>
+            <option value="hz">Fastest refresh</option>
+            <option value="size">Largest screen</option>
+          </select>
+        </div>
+        <div class="f"><label>Show</label>
+          <div class="seg" id="f-show">
+            <button data-v="all" class="on">All</button>
+            <button data-v="deals">Deals Only</button>
+          </div>
+        </div>
+        <div class="f"><label>Max Price</label>
+          <div class="range"><input type="range" id="f-max" min="50" max="2000" step="25" value="2000"><output id="f-max-o">Any</output></div>
+        </div>
+        <button class="clear" id="clear">✕ Clear All</button>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="count" id="count"></div>
+      <div>When you buy through retailer links, we may earn a commission. <a href="https://monitor.deals/about/" target="_blank" rel="noopener">Learn more</a>.</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="more" id="more">Load more</button></div>
+    <p class="src-note" id="src-note"></p>
+  </section>
+
+  <section class="save" id="save">
+    <div class="save-head">
+      <h2>Ways to <span class="glow">save extra</span></h2>
+      <p>Cashback, PayPal offers, codes and student discounts that stack on top of the prices above. Always check the terms before you buy.</p>
+    </div>
+    <div class="save-grid" id="save-grid"></div>
+  </section>
+
+  <p class="disclaimer" id="sources">
+    Specs, Monitors Unboxed ratings and US price history from <a href="https://monitor.deals" target="_blank" rel="noopener">monitor.deals</a> and
+    <a href="https://www.youtube.com/@monitorsunboxed" target="_blank" rel="noopener">Monitors Unboxed</a>. UK prices from each retailer's own website.
+    Prices and availability change; the price shown on the retailer's site at the time of purchase applies. All UK prices include VAT.
+  </p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="logo"><div class="logo-mark"></div><div><span>UK Monitor Deals</span><small>PRICE TRACKER</small></div></div>
+      <div>
+        <h4>Data sources</h4>
+        <ul><li><a href="https://monitor.deals" target="_blank" rel="noopener">monitor.deals (specs &amp; ratings)</a></li><li><a href="https://www.youtube.com/@monitorsunboxed" target="_blank" rel="noopener">Monitors Unboxed reviews</a></li></ul>
+      </div>
+      <div>
+        <h4>Retailers checked</h4>
+        <ul id="foot-shops"></ul>
+      </div>
+    </div>
+    <div class="copy" id="copy">UK Monitor Deals · personal price tracker</div>
+  </div>
+</footer>
+
+<!-- compare tray -->
+<div class="tray" id="tray">
+  <div class="tray-label">Compare<br><span id="tray-n">0</span>/4</div>
+  <div class="slots" id="slots"></div>
+  <button class="reset" id="tray-clear">Clear</button>
+  <button class="go" id="tray-go">Compare side by side →</button>
+</div>
+
+<!-- compare sheet -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Compare monitors">
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <h2>Head-to-head <span id="sheet-n"></span></h2>
+      <div class="head-actions">
+        <label class="toggle"><input type="checkbox" id="diff"><span class="sw"></span>Differences only</label>
+        <button class="close" id="close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body"><table class="cmp" id="cmp-table"></table></div>
+    <div class="legend"><b>BEST</b> marks the winner on each measurable row. Retailer prices checked 2 Dec 2026; history figures are converted from tracked US prices inc. 20% VAT.</div>
+  </div>
+</div>
+
+<script>
+const RAW = /*DATA*/;
+const SAVINGS = /*SAVINGS*/;
+const META = /*META*/;
+
+/* ===== helpers ===== */
+const $ = id => document.getElementById(id);
+const fmt = n => '£' + n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RES_NAME = {'1920x1080':'Full HD','2560x1440':'QHD 1440p','3440x1440':'Ultrawide QHD','3840x2160':'4K UHD',
+  '5120x1440':'Dual QHD','5120x2160':'5K2K Ultrawide','5120x2880':'5K','6144x3456':'6K','3840x1080':'Dual Full HD',
+  '7680x2160':'Dual 4K','2560x1080':'Ultrawide FHD','3840x2560':'4K+ (3:2)'};
+const RATING = {'Best In Class':['best',4],'Recommended':['rec',3],'Similar':['sim',2],'Not Recommended':['no',0]};
+const amzSearch = d => `https://www.amazon.co.uk/s?k=${encodeURIComponent(d.b+' '+d.m+' monitor')}`;
+
+/* ===== monitor illustration (SVG drawn to scale) ===== */
+let MON_UID = 0;
+function monSVG(d, fit){
+  const u = 'm' + (++MON_UID);
+  const [rw,rh] = (d.r||'2560x1440').split('x').map(Number);
+  const ratio = rw && rh ? rw/rh : 16/9;
+  const diag = d.s || 27;
+  const physW = diag * ratio / Math.sqrt(ratio*ratio + 1);          // real width in inches
+  const t = Math.min(1, Math.max(0, (physW - 20) / 35));            // 20in → smallest, 55in → full width
+  let mw = fit ? 384 : 384 * (0.56 + 0.44*t);
+  let sh = mw / ratio;
+  if (sh > (fit?170:150)) { sh = fit?170:150; mw = sh * ratio; }
+  const desk = 214, neckH = fit ? 16 : 24, bez = 4;
+  const x0 = 200 - mw/2, x1 = 200 + mw/2;
+  const yb = desk - 6 - neckH, yt = yb - sh;
+  const curve = d.c ? mw * 0.035 : 0;
+  const P = (d.p||'').toUpperCase();
+  const kind = /QD/.test(P) ? 'qd' : /OLED/.test(P) ? 'oled' : /VA/.test(P) ? 'va' : 'ips';
+  const pal = {
+    qd:   {base:'#000000', a:'#00e1ff', b:'#7a4dff', sun:['#ff4fd8','#ffb347'], ga:.95, grid:.55},
+    oled: {base:'#000000', a:'#00d4ff', b:'#2f6bff', sun:['#ff5fa8','#ffc46b'], ga:.9,  grid:.5},
+    va:   {base:'#050b1c', a:'#00b8ff', b:'#3256ff', sun:['#e0559c','#f4b062'], ga:.7,  grid:.4},
+    ips:  {base:'#0c1734', a:'#1fa8ff', b:'#3c5cff', sun:['#cf5f9f','#e8ae6c'], ga:.55, grid:.32},
+  }[kind];
+  const glossy = /GLOSSY/i.test((d.S&&d.S.coat)||'');
+  // screen outline (curved monitors bow at the top and bottom)
+  const shape = (l,r,top,bot,k)=>`M${l},${top} Q200,${top+k*2} ${r},${top} L${r},${bot} Q200,${bot+k*2} ${l},${bot} Z`;
+  const outer = shape(x0-bez, x1+bez, yt-bez, yb+bez*1.6, curve);
+  const inner = shape(x0, x1, yt, yb, curve);
+  // wallpaper: neon horizon with a perspective grid
+  const hy = yt + sh*0.6 + curve;               // horizon
+  const sunR = Math.min(sh*0.26, mw*0.12);
+  let grid = '';
+  for (let i=1;i<=6;i++){ const y = hy + (yb + curve*2 - hy) * Math.pow(i/6, 1.8); grid += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}"/>`; }
+  for (let i=-8;i<=8;i++){ grid += `<line x1="${(200+i*mw*0.035).toFixed(1)}" y1="${hy.toFixed(1)}" x2="${(200+i*mw*0.16).toFixed(1)}" y2="${(yb+curve*2).toFixed(1)}"/>`; }
+  const hills = `M${x0},${hy} L${x0+mw*.12},${hy-sh*.1} L${x0+mw*.22},${hy-sh*.04} L${x0+mw*.33},${hy-sh*.16} L${x0+mw*.42},${hy} Z
+                 M${x1-mw*.4},${hy} L${x1-mw*.3},${hy-sh*.13} L${x1-mw*.22},${hy-sh*.06} L${x1-mw*.1},${hy-sh*.18} L${x1},${hy-sh*.03} L${x1},${hy} Z`;
+  const resName = RES_NAME[d.r] || d.r;
+  const lab = Math.max(13, Math.min(16, sh*0.1));
+  const hzF = Math.max(26, Math.min(48, sh*0.28));
+  const neckW = Math.max(18, mw*0.08), baseW = Math.max(70, Math.min(170, mw*0.42));
+  const label = `${diag}-inch ${resName} ${d.p} monitor${d.c?', curved':''}, ${d.hz||'?'}Hz`;
+  return `<svg class="mon" viewBox="0 0 400 220" role="img" aria-label="${esc(label)}">
+    <defs>
+      <clipPath id="${u}c"><path d="${inner}"/></clipPath>
+      <radialGradient id="${u}g1" cx="28%" cy="30%" r="60%"><stop offset="0" stop-color="${pal.a}" stop-opacity="${pal.ga}"/><stop offset="1" stop-color="${pal.a}" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${u}g2" cx="78%" cy="25%" r="55%"><stop offset="0" stop-color="${pal.b}" stop-opacity="${pal.ga}"/><stop offset="1" stop-color="${pal.b}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.sun[1]}"/><stop offset="1" stop-color="${pal.sun[0]}"/></linearGradient>
+      <linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.b}" stop-opacity=".55"/><stop offset="1" stop-color="${pal.base}" stop-opacity="1"/></linearGradient>
+      <linearGradient id="${u}st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aab7cc"/><stop offset=".5" stop-color="#dfe6f1"/><stop offset="1" stop-color="#aab7cc"/></linearGradient>
+      <linearGradient id="${u}top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    </defs>
+    <ellipse cx="200" cy="${desk-1}" rx="${baseW*0.62}" ry="5" fill="rgba(11,23,48,.13)"/>
+    <rect x="${200-neckW/2}" y="${yb}" width="${neckW}" height="${neckH+2}" rx="3" fill="url(#${u}st)"/>
+    <path d="M${200-baseW/2},${desk-2} Q${200-baseW/2},${desk-8} ${200-baseW*0.3},${desk-8} L${200+baseW*0.3},${desk-8} Q${200+baseW/2},${desk-8} ${200+baseW/2},${desk-2} Z" fill="url(#${u}st)"/>
+    <path d="${outer}" fill="#0d1526" stroke="#26344f" stroke-width="1" stroke-linejoin="round"/>
+    <g clip-path="url(#${u}c)">
+      <rect x="${x0}" y="${yt}" width="${mw}" height="${sh+curve*2+2}" fill="${pal.base}"/>
+      <rect x="${x0}" y="${yt}" width="${mw}" height="${sh+curve*2+2}" fill="url(#${u}g1)"/>
+      <rect x="${x0}" y="${yt}" width="${mw}" height="${sh+curve*2+2}" fill="url(#${u}g2)"/>
+      <circle cx="200" cy="${hy}" r="${sunR}" fill="url(#${u}s)" opacity="${kind==='ips'?.75:.95}"/>
+      <g stroke="${pal.base}" stroke-width="${(sunR*0.07).toFixed(1)}">${[.3,.5,.66,.8].map(f=>{const dy=sunR*(1-f), hw=Math.sqrt(sunR*sunR-dy*dy)+1; return `<line x1="${(200-hw).toFixed(1)}" x2="${(200+hw).toFixed(1)}" y1="${(hy-dy).toFixed(1)}" y2="${(hy-dy).toFixed(1)}"/>`}).join('')}</g>
+      <path d="${hills}" fill="${pal.base}" opacity=".92"/>
+      <rect x="${x0}" y="${hy}" width="${mw}" height="${yb-hy+curve*2+2}" fill="${pal.base}"/>
+      <rect x="${x0}" y="${hy}" width="${mw}" height="${yb-hy+curve*2+2}" fill="url(#${u}f)"/>
+      <g stroke="${pal.a}" stroke-width=".8" opacity="${pal.grid}">${grid}</g>
+      <line x1="${x0}" y1="${hy}" x2="${x1}" y2="${hy}" stroke="${pal.a}" stroke-width="1.2" opacity=".9"/>
+      ${glossy?`<path d="M${x0+mw*.55},${yt-2} L${x0+mw*.72},${yt-2} L${x0+mw*.42},${yb+curve*2+2} L${x0+mw*.25},${yb+curve*2+2} Z" fill="#fff" opacity=".07"/>`:''}
+      <rect x="${x0}" y="${yt-2}" width="${mw}" height="${sh*0.3}" fill="url(#${u}top)"/>
+    </g>
+    <text class="mon-lab" x="${x0+8}" y="${yt+curve*0.6+lab+5}" font-size="${lab}">${esc(resName)} · ${esc(d.p)}</text>
+    <text class="mon-hz" x="${x1-8}" y="${yb+curve*0.6-8}" font-size="${hzF}" text-anchor="end">${d.hz||'—'}<tspan font-size="${hzF*0.4}" dx="2">Hz</tspan></text>
+    <text class="mon-size" x="392" y="${desk+4}" text-anchor="end">${diag}″${d.c?' · curved':''}</text>
+  </svg>`;
+}
+
+/* ===== normalise data ===== */
+const DEALS = RAW.map((d,i)=>{
+  const o = d.o || [];
+  const best = o[0] || null;
+  const price = best ? best.price : (d.est || null);
+  const was = best && best.was && best.was > best.price ? best.was : null;
+  const pct = was ? Math.round((1 - price/was)*100) : 0;
+  const [w,h] = (d.r||'0x0').split('x').map(Number);
+  const g=(a,b)=>{while(b){[a,b]=[b,a%b]}return a;}; const k=g(w,h)||1;
+  let ar = `${w/k}:${h/k}`; if(['64:27','43:18','12:5'].includes(ar)) ar=`21:9 (${ar})`; if(ar==='32:9') ar='32:9 super-ultrawide';
+  const shops = o.map(x=>x.shop);
+  const inStock = o.filter(x=>x.stock!==0).map(x=>x.price);
+  const hi = inStock.length>1 ? Math.max(...inStock) : null;
+  const spread = hi && best ? Math.round((hi - best.price)*100)/100 : 0;
+  const S = d.S || {};
+  const curId = Math.max(0, ...o.filter(x=>x.shop==='Currys').map(x=>+((x.url.match(/(\d+)\.html/)||[])[1]||0)));
+  return {...d, i, o, best, price, was, pct, est: !best && !!d.est, shops, spread, S, h:d.h||{},
+    ar, ppi: Math.round(Math.sqrt(w*w+h*h)/d.s), px: w*h, wide: w/h > 2.1,
+    info: d.sku ? `https://monitor.deals/monitor/?sku=${encodeURIComponent(d.sku)}` : null,
+    review: d.yt ? `https://www.youtube.com/watch?v=${d.yt}` : null,
+    revs: [...(d.yt?[{s:'Monitors Unboxed',u:`https://www.youtube.com/watch?v=${d.yt}`,v:d.t&&d.t!=='Similar'?d.t:'Video review'}]:[]), ...(d.rv||[])],
+    findRev: `https://www.google.com/search?q=${encodeURIComponent(d.b+' '+d.m+' monitor review')}`,
+    buy: best ? best.url : amzSearch(d), buyLabel: best ? best.shop : 'Amazon UK search',
+    rank: (RATING[d.t]?.[1] ?? 1), curId, y26: /2026/.test(S.pd||''),
+    hay: `${d.b} ${d.m} ${d.p} ${d.r} ${RES_NAME[d.r]||''} ${d.s}" ${d.hz}hz ${d.c?'curved':''}`.toLowerCase()
+  };
+});
+
+/* ===== newness ===== */
+const CUR_NEW = new Set(DEALS.filter(d=>d.curId).sort((a,b)=>b.curId-a.curId).slice(0,30).map(d=>d.i));
+DEALS.forEach(d=>{
+  d.newWhy = d.added ? `Added ${new Date(d.added+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}` : d.y26 ? '2026 panel' : CUR_NEW.has(d.i) ? 'New at Currys' : null;
+  d.newScore = d.added ? 3e9 + Date.parse(d.added)/1e3 : d.y26 ? 2e9 + d.curId : CUR_NEW.has(d.i) ? 1e9 + d.curId : 0;
+});
+const NEW_COUNT = DEALS.filter(d=>d.newWhy).length;
+
+/* ===== filter options ===== */
+const count = (fn) => { const m={}; DEALS.forEach(d=>{const v=fn(d); if(v!=null) m[v]=(m[v]||0)+1}); return m; };
+function fill(id, map, label, sort){
+  const keys = Object.keys(map).sort(sort);
+  $(id).innerHTML = '<option value="">Any</option>' + keys.map(k=>`<option value="${esc(k)}">${label(k)} (${map[k]})</option>`).join('');
+}
+fill('f-brand', count(d=>d.b), k=>k, (a,b)=>a.localeCompare(b));
+fill('f-panel', count(d=>d.p), k=>k, (a,b)=>a.localeCompare(b));
+fill('f-res',   count(d=>d.r), k=>`${RES_NAME[k]||k} · ${k}`, (a,b)=>parseInt(a)*1e4+parseInt(a.split('x')[1]) - (parseInt(b)*1e4+parseInt(b.split('x')[1])));
+const HZ = [['144','144Hz+'],['165','165Hz+'],['180','180Hz+'],['240','240Hz+'],['300','300Hz+'],['360','360Hz+'],['480','480Hz+']];
+$('f-hz').innerHTML = '<option value="">Any</option>' + HZ.map(([v,l])=>`<option value="${v}">${l} (${DEALS.filter(d=>d.hz>=+v).length})</option>`).join('');
+const SIZES = [['0-24.9','Under 25″'],['25-26.4','25″–26″'],['26.5-28','27″'],['28.1-33','31.5″–32″'],['33.1-40','34″–39″ ultrawide'],['40.1-99','40″ and bigger']];
+$('f-size').innerHTML = '<option value="">Any</option>' + SIZES.map(([v,l])=>{const [a,b]=v.split('-').map(Number);return `<option value="${v}">${l} (${DEALS.filter(d=>d.s>=a&&d.s<=b).length})</option>`}).join('');
+
+const SHOPS = (()=>{const m={}; DEALS.forEach(d=>d.shops.forEach(s=>m[s]=(m[s]||0)+1)); return Object.entries(m).sort((a,b)=>b[1]-a[1]);})();
+$('f-shop').innerHTML = `<option value="">Any</option><option value="uk">Has a UK price (${DEALS.filter(d=>d.o.length).length})</option><option value="multi">Sold at 3+ shops (${DEALS.filter(d=>d.o.length>=3).length})</option>`
+  + SHOPS.map(([s,n])=>`<option value="${esc(s)}">${esc(s)} (${n})</option>`).join('');
+
+const SAVE_SHOPS = new Set(SAVINGS.map(v=>v.shop));
+
+/* ===== state ===== */
+const PAGE = 48;
+const state = {q:'',brand:'',panel:'',res:'',hz:'',size:'',shop:'',sort:'featured',show:'all',max:2000,tab:location.hash==='#new'?'new':'all'};
+let shown = PAGE;
+const MAX_CMP = 4;
+let cmp = [];
+
+const bind = (id,k,ev='change') => $(id).addEventListener(ev, e=>{ state[k]=e.target.value; shown=PAGE; render(); });
+bind('f-q','q','input'); bind('f-brand','brand'); bind('f-panel','panel'); bind('f-res','res'); bind('f-hz','hz');
+bind('f-size','size'); bind('f-shop','shop'); bind('f-sort','sort');
+$('f-max').addEventListener('input', e=>{ state.max=+e.target.value; $('f-max-o').textContent = state.max>=2000?'Any':'£'+state.max; shown=PAGE; render(); });
+$('f-show').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  state.show=b.dataset.v; [...$('f-show').children].forEach(x=>x.classList.toggle('on',x===b)); shown=PAGE; render();
+});
+$('clear').addEventListener('click', ()=>{
+  Object.assign(state,{q:'',brand:'',panel:'',res:'',hz:'',size:'',shop:'',sort:'featured',max:2000});
+  ['f-q','f-brand','f-panel','f-res','f-hz','f-size','f-shop'].forEach(id=>$(id).value='');
+  $('f-sort').value='featured'; $('f-max').value=2000; $('f-max-o').textContent='Any'; shown=PAGE; render();
+});
+$('more').addEventListener('click', ()=>{ shown += PAGE; render(); });
+
+/* ===== card ===== */
+function card(d){
+  const r = RATING[d.t];
+  const sel = cmp.includes(d.i);
+  const rest = d.o.slice(1);
+  const others = rest.slice(0,3).map(x=>`<a href="${x.url}" target="_blank" rel="noopener sponsored">${x.shop} ${fmt(x.price)}</a>${x.stock===0?'<span class="oos">OOS</span>':''}`).join(' · ') + (rest.length>3?` · <span>+${rest.length-3} more</span>`:'');
+  const cur = d.o.find(x=>x.shop==='Currys' && x.rating);
+  return `
+  <article class="card ${d.rank>=4?'featured':''} ${sel?'selected':''}">
+    <div class="top">
+      <div class="tags">
+        ${d.newWhy?`<span class="tag new">${esc(d.newWhy)}</span>`:''}
+        ${r?`<span class="tag ${r[0]}">${d.t}</span>`:''}
+        ${d.o.length?`<span class="chip ${d.o.length>=3?'cur':''}">${d.o.length} shop${d.o.length>1?'s':''}</span>`:''}
+      </div>
+      ${d.pct>0?`<span class="off">-${d.pct}%</span>`:''}
+    </div>
+    <div class="mon-wrap">${monSVG(d)}</div>
+    <div class="brand">${esc(d.b.toUpperCase())}</div>
+    <h3 class="model">${esc(d.m)}</h3>
+    <div class="specs">
+      <div class="spec"><i>Panel</i>${esc(d.p)}</div>
+      <div class="spec"><i>Size</i>${d.s}"</div>
+      <div class="spec"><i>Resolution</i>${d.r}</div>
+      <div class="spec"><i>Refresh</i>${d.hz?d.hz+'Hz':'—'}</div>
+    </div>
+    ${d.n?`<div class="note">⚠ ${esc(d.n)}</div>`:''}
+    ${d.revs.length ? `<details class="revs"><summary>${d.revs.length} review${d.revs.length>1?'s':''} <span>${esc([...new Set(d.revs.map(r=>r.s))].slice(0,3).join(' · '))}${d.revs.length>3?' …':''}</span></summary>
+      <ul>${d.revs.map(r=>`<li><a href="${r.u}" target="_blank" rel="noopener">${esc(r.s)} ↗</a>${r.v?`<em>${esc(r.v)}</em>`:''}</li>`).join('')}</ul></details>`
+      : `<a class="revs-find" href="${d.findRev}" target="_blank" rel="noopener">Search for reviews ↗</a>`}
+    <div class="links">
+      ${d.info?`<a href="${d.info}" target="_blank" rel="noopener">ℹ Specs</a>`:''}
+      <button class="cmp-btn ${sel?'on':''} ${!sel&&cmp.length>=MAX_CMP?'disabled':''}" data-cmp="${d.i}"><span class="box"></span>Compare</button>
+    </div>
+    <div class="price-row">
+      ${d.price!=null ? `
+      <div class="price">
+        <span class="now">${d.est?'<span class="cond">EST.</span>':''}${fmt(d.price)}</span>
+        ${d.was?`<span class="was">${fmt(d.was)}</span>`:''}
+      </div>` : '<div class="price"><span class="now" style="font-size:20px">Check price</span></div>'}
+      ${d.best?`<div class="cheapest">Cheapest at <b>${esc(d.best.shop)}</b>${d.spread>=5?` · save ${fmt(d.spread)} vs priciest`:''}</div>`:''}
+      ${d.best && SAVE_SHOPS.has(d.best.shop)?`<a class="extra" href="#save">+ extra ways to save at ${esc(d.best.shop)}</a>`:''}
+      ${d.est?'<div class="est">No UK listing found · converted from US price</div>':''}
+      ${d.best&&d.best.stock===0?'<div class="est" style="color:var(--pink)">Currently out of stock</div>':''}
+      ${others?`<div class="others">Also: ${others}</div>`:''}
+      ${cur?`<div class="stars">★ ${cur.rating.toFixed(1)} <span>(${cur.nrev} Currys reviews)</span></div>`:''}
+      <a class="cta" href="${d.buy}" target="_blank" rel="noopener sponsored">${d.est?'Search Amazon UK':'View on '+d.buyLabel} →</a>
+    </div>
+  </article>`;
+}
+
+/* ===== filtering ===== */
+function filtered(){
+  const q = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let list = DEALS.filter(d=>{
+    if(state.tab==='new' && !d.newWhy) return false;
+    if(state.brand && d.b!==state.brand) return false;
+    if(state.panel && d.p!==state.panel) return false;
+    if(state.res && d.r!==state.res) return false;
+    if(state.hz && !(d.hz>=+state.hz)) return false;
+    if(state.size){ const [a,b]=state.size.split('-').map(Number); if(!(d.s>=a&&d.s<=b)) return false; }
+    if(state.shop==='uk' && !d.o.length) return false;
+    if(state.shop==='multi' && d.o.length<3) return false;
+    if(state.shop && !['uk','multi'].includes(state.shop) && !d.shops.includes(state.shop)) return false;
+    if(state.show==='deals' && !(d.pct>0)) return false;
+    if(state.max<2000 && !(d.price!=null && d.price<=state.max)) return false;
+    if(q.length && !q.every(t=>d.hay.includes(t.replace(/[″"]/g,'"')))) return false;
+    return true;
+  });
+  const P = d => d.price ?? 1e9;
+  const sorts = {
+    featured:(a,b)=>(b.rank-a.rank) || ((b.o.length>0)-(a.o.length>0)) || (b.pct-a.pct) || a.i-b.i,
+    price:(a,b)=>P(a)-P(b), 'price-d':(a,b)=>(b.price??-1)-(a.price??-1),
+    discount:(a,b)=>b.pct-a.pct || P(a)-P(b), spread:(a,b)=>b.spread-a.spread || P(a)-P(b), hz:(a,b)=>b.hz-a.hz || P(a)-P(b), size:(a,b)=>b.s-a.s || P(a)-P(b)
+  };
+  return list.sort(state.tab==='new' && state.sort==='featured' ? (a,b)=>b.newScore-a.newScore : sorts[state.sort]);
+}
+function renderDotw(){
+  let d = META.dotw && DEALS[META.dotw.i];
+  if(!d || !d.best){ d = DEALS.filter(x=>x.best&&x.best.stock!==0&&x.rank>=3).sort((a,b)=>b.pct-a.pct)[0]; }
+  if(!d) return;
+  $('dotw').hidden = false;
+  const inStock = d.o.filter(x=>x.stock!==0);
+  const next = inStock[1];
+  const sel = cmp.includes(d.i);
+  const why = [];
+  if(d.t==='Best In Class'||d.t==='Recommended') why.push(`Rated <b>${d.t}</b> by Monitors Unboxed`);
+  if(d.pct>0) why.push(`now <b>${d.pct}% off</b> its ${fmt(d.was)} price at ${esc(d.best.shop)}`);
+  if(next && next.price-d.price>=5) why.push(`<b>${fmt(next.price-d.price)} cheaper</b> than the next-best shop (${esc(next.shop)})`);
+  const lead = `A ${d.s}" ${d.r==='2560x1440'?'1440p':RES_NAME[d.r]||d.r} ${esc(d.p)} at ${d.hz}Hz.`;
+  const specs = [`${d.s}"`, d.r, `${d.hz}Hz`, d.p, d.S.rt&&`${d.S.rt}ms`, d.S.hdr, d.S.adj&&`Stand: ${d.S.adj}`].filter(Boolean);
+  const pickedOn = META.dotw && META.dotw.date ? new Date(META.dotw.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}) : '';
+  $('dotw-date').textContent = pickedOn ? `Picked ${pickedOn} · price checked ${fmtDate(META.updated)}` : '';
+  $('dotw-card').innerHTML = `
+    <div>
+      <div class="mon-wrap dotw-mon">${d.pct>0?`<span class="pct">-${d.pct}%</span>`:''}${monSVG(d,true)}</div>
+    </div>
+    <div class="dotw-info">
+      <div class="brand">${esc(d.b.toUpperCase())}</div>
+      <h2>${esc(d.m)}</h2>
+      <p class="dotw-why">${lead} ${why.join(', ')}.</p>
+      <div class="dotw-specs">${specs.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+      <div class="dotw-price"><span class="big">${fmt(d.price)}</span>${d.was?`<span class="was">${fmt(d.was)}</span><span class="save">Save ${fmt(d.was-d.price)}</span>`:''}</div>
+      ${d.revs.length?`<div class="dotw-revs">${d.revs.map(r=>`<a href="${r.u}" target="_blank" rel="noopener"><b>${esc(r.s)}</b>${r.v?` · ${esc(r.v)}`:''}</a>`).join('')}</div>`:''}
+      <div class="dotw-shops">Cheapest at <b>${esc(d.best.shop)}</b>${d.o.length>1?' · also '+d.o.slice(1).map(x=>`<a href="${x.url}" target="_blank" rel="noopener sponsored">${esc(x.shop)} ${fmt(x.price)}</a>`).join(' · '):''}</div>
+      <div class="dotw-actions">
+        <a class="cta" href="${d.buy}" target="_blank" rel="noopener sponsored">View on ${esc(d.best.shop)} →</a>
+        <button class="cmp-btn ${sel?'on':''} ${!sel&&cmp.length>=MAX_CMP?'disabled':''}" data-cmp="${d.i}"><span class="box"></span>Compare</button>
+        ${d.revs.length?`<span class="lnk2">${d.revs.length} expert review${d.revs.length>1?'s':''} ↓</span>`:''}
+        ${d.info?`<a class="lnk2" href="${d.info}" target="_blank" rel="noopener">ℹ Full specs</a>`:''}
+      </div>
+    </div>`;
+}
+function render(){
+  renderDotw();
+  const list = filtered();
+  $('grid').innerHTML = list.length ? list.slice(0,shown).map(card).join('') :
+    '<div class="empty">// No monitors match those filters. Try clearing a few.</div>';
+  $('count').innerHTML = `Showing <b>${Math.min(shown,list.length)}</b> of ${list.length} matching · ${DEALS.length} monitors total`;
+  $('more').parentElement.style.display = list.length>shown ? '' : 'none';
+  $('more').textContent = `Load more (${list.length-shown} left)`;
+}
+
+/* ===== compare ===== */
+function toggleCmp(i){
+  if(cmp.includes(i)) cmp=cmp.filter(x=>x!==i); else if(cmp.length<MAX_CMP) cmp.push(i);
+  render(); renderTray();
+  if($('modal').classList.contains('open')){ cmp.length>=1 ? renderTable() : closeModal(); }
+}
+$('dotw-card').addEventListener('click', e=>{ const b=e.target.closest('[data-cmp]'); if(!b||b.classList.contains('disabled')) return; toggleCmp(+b.dataset.cmp); });
+$('grid').addEventListener('click', e=>{ const b=e.target.closest('[data-cmp]'); if(!b||b.classList.contains('disabled')) return; toggleCmp(+b.dataset.cmp); });
+function renderTray(){
+  $('tray').classList.toggle('show', cmp.length>0);
+  $('tray-n').textContent = cmp.length;
+  let html = cmp.map(i=>{const d=DEALS[i];return `<div class="slot"><div><small>${esc(d.b.toUpperCase())}</small><b>${esc(d.m)}</b></div><button class="x" data-rm="${i}" aria-label="Remove">✕</button></div>`;}).join('');
+  for(let n=cmp.length;n<MAX_CMP;n++) html += '<div class="slot empty">+ Add monitor</div>';
+  $('slots').innerHTML = html;
+  $('tray-go').disabled = cmp.length<2;
+  $('tray-go').textContent = cmp.length<2 ? 'Pick 2+ to compare' : `Compare ${cmp.length} side by side →`;
+}
+$('slots').addEventListener('click', e=>{ const b=e.target.closest('[data-rm]'); if(b) toggleCmp(+b.dataset.rm); });
+$('tray-clear').addEventListener('click', ()=>{ cmp=[]; render(); renderTray(); });
+$('tray-go').addEventListener('click', openModal);
+$('close').addEventListener('click', closeModal);
+$('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+$('diff').addEventListener('change', e=>$('sheet').classList.toggle('diff-only', e.target.checked));
+function openModal(){ if(cmp.length<2) return; renderTable(); $('modal').classList.add('open'); document.body.classList.add('lock'); }
+function closeModal(){ $('modal').classList.remove('open'); document.body.classList.remove('lock'); }
+
+const money = v => v==null ? null : fmt(v);
+const shopPrice = (d,s) => { const x=d.o.find(o=>o.shop===s); return x ? `<a class="lnk" href="${x.url}" target="_blank" rel="noopener sponsored">${fmt(x.price)}</a>${x.stock===0?'<span class="oos">OOS</span>':''}` : null; };
+const shopNum = (d,s) => { const x=d.o.find(o=>o.shop===s && o.stock!==0); return x ? x.price : null; };
+const ROWS = [
+  ['Price', null],
+  ['Best UK price',        d=>d.price!=null?(d.est?`${fmt(d.price)} <small style="color:var(--amber)">est.</small>`:fmt(d.price)):null, d=>(d.est||(d.best&&d.best.stock===0))?null:d.price,'min'],
+  ['__SHOPS__', null],
+  ['Cheapest at',          d=>d.best?esc(d.best.shop):null, null],
+  ['Shops stocking it',    d=>d.o.length?String(d.o.length):null, d=>d.o.length||null,'max'],
+  ['Saving vs priciest shop', d=>d.spread?fmt(d.spread):null, d=>d.spread||null,'max'],
+  ['Was',                  d=>money(d.was), null],
+  ['Discount',             d=>d.pct>0?`${d.pct}% off`:null, d=>d.pct||null,'max'],
+  ['You save',             d=>d.was?fmt(d.was-d.price):null, d=>d.was?d.was-d.price:null,'max'],
+  ['Cost per inch',        d=>d.price?fmt(d.price/d.s):null, d=>d.price?d.price/d.s:null,'min'],
+  ['Launch price (est.)',  d=>money(d.h.msrp), null],
+  ['30-day avg (est.)',    d=>money(d.h.a30), null],
+  ['90-day low (est.)',    d=>money(d.h.l90), null],
+  ['Currys rating',        d=>{const c=d.o.find(o=>o.rating);return c?`★ ${c.rating.toFixed(1)} (${c.nrev})`:null}, d=>{const c=d.o.find(o=>o.rating);return c&&c.nrev>=3?c.rating:null},'max'],
+
+  ['Display', null],
+  ['Screen size',          d=>`${d.s}"`, d=>d.s,'max'],
+  ['Resolution',           d=>`${d.r}<br><small style="color:var(--muted)">${RES_NAME[d.r]||''}</small>`, d=>d.px,'max'],
+  ['Aspect ratio',         d=>d.ar, null],
+  ['Pixel density',        d=>`${d.ppi} PPI`, d=>d.ppi,'max'],
+  ['Refresh rate',         d=>d.hz?`${d.hz}Hz`:null, d=>d.hz,'max'],
+  ['Response time',        d=>d.S.rt?`${d.S.rt}ms`:null, d=>d.S.rt?+d.S.rt:null,'min'],
+  ['Dual mode',            d=>d.S.mm?d.S.mm.replace('Dual Mode: ',''):(d.sku?'No':null), null],
+  ['Curve',                d=>d.S.curve?`${d.S.curve}R`:(d.c?'Curved':'Flat'), null],
+
+  ['Panel', null],
+  ['Panel type',           d=>esc(d.p), null],
+  ['Panel details',        d=>d.S.pd, null],
+  ['Subpixel layout',      d=>d.S.sub, null],
+  ['Screen coating',       d=>d.S.coat, null],
+  ['Dimming',              d=>d.S.dim, null],
+  ['HDR rating',           d=>d.S.hdr, null],
+
+  ['Build', null],
+  ['Stand adjustment',     d=>d.S.adj, d=>d.S.adj?d.S.adj.split(',').length:null,'max'],
+
+  ['Verdict', null],
+  ['Monitors Unboxed rating', d=>d.t||'Not reviewed', d=>RATING[d.t]?.[1]??null,'max'],
+  ['Watch out for',        d=>d.n||(d.sku?'Nothing flagged':null), null],
+  ['Expert reviews',       d=>d.revs.length?d.revs.map(r=>`<a class="lnk" href="${r.u}" target="_blank" rel="noopener">${esc(r.s)}</a>${r.v?` <small style="color:var(--muted)">${esc(r.v)}</small>`:''}`).join('<br>'):`<a class="lnk" href="${d.findRev}" target="_blank" rel="noopener">Search ↗</a>`, d=>d.revs.length||null,'max'],
+  ['Full spec page',       d=>d.info?`<a class="lnk" href="${d.info}" target="_blank" rel="noopener">More info ↗</a>`:null, null],
+];
+function renderTable(){
+  const list = cmp.map(i=>DEALS[i]);
+  $('sheet-n').textContent = `· ${list.length} monitors`;
+  const head = `<thead><tr><th></th>${list.map(d=>`<th class="colhead">
+      <div class="mon-wrap">${monSVG(d)}</div>
+      <div class="brand">${esc(d.b.toUpperCase())}</div>
+      <div class="model">${esc(d.m)}</div>
+      <div class="now">${d.price!=null?fmt(d.price):'—'}</div>
+      <div class="row"><a class="cta" href="${d.buy}" target="_blank" rel="noopener sponsored">${d.est?'Search':d.buyLabel} →</a><button class="rm" data-rm="${d.i}" title="Remove">✕</button></div>
+    </th>`).join('')}</tr></thead>`;
+  const present = SHOPS.map(s=>s[0]).filter(s=>list.some(d=>d.shops.includes(s)));
+  const rows = ROWS.flatMap(r=> r[0]==='__SHOPS__' ? present.map(s=>[s, d=>shopPrice(d,s), null]) : [r]);
+  const body = rows.map(([label,val,score,dir])=>{
+    if(!val) return `<tr class="group"><th>${label}</th>${list.map(()=>'<td></td>').join('')}</tr>`;
+    const vals = list.map(val);
+    if(vals.every(v=>v==null)) return '';
+    const plain = vals.map(v=>v==null?'—':String(v));
+    const same = plain.every(v=>v===plain[0]);
+    let bestIdx=[];
+    if(score && !same){
+      const sc=list.map(score); const valid=sc.filter(v=>v!=null);
+      if(valid.length>1){ const t=dir==='min'?Math.min(...valid):Math.max(...valid);
+        if(valid.some(v=>v!==t)) bestIdx=sc.map((v,i)=>v===t?i:-1).filter(i=>i>=0); }
+    }
+    return `<tr class="${same?'same':''}"><th>${label}</th>${vals.map((v,i)=>`<td class="${v==null?'dash':''} ${bestIdx.includes(i)?'best':''}">${v==null?'—':v}</td>`).join('')}</tr>`;
+  }).join('');
+  $('cmp-table').innerHTML = head + `<tbody>${body}</tbody>`;
+}
+$('cmp-table').addEventListener('click', e=>{ const b=e.target.closest('[data-rm]'); if(b) toggleCmp(+b.dataset.rm); });
+
+/* ===== hero stats ===== */
+$('s-count').textContent = DEALS.length;
+$('s-brands').textContent = new Set(DEALS.map(d=>d.b)).size;
+$('s-shops').textContent = SHOPS.length;
+$('s-max').textContent = Math.max(...DEALS.map(d=>d.pct)) + '%';
+$('s-from').textContent = fmt(Math.min(...DEALS.filter(d=>d.price&&!d.est).map(d=>d.price)));
+
+/* ===== meta + savings ===== */
+const fmtDate = s => s ? new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) : '';
+$('upd').textContent = META.updated ? `Prices updated ${fmtDate(META.updated)}` : 'UK price tracking';
+$('src-note').textContent = `UK prices checked at ${SHOPS.map(s=>s[0]).join(', ')}${META.updated?' · last update '+fmtDate(META.updated):''}. Updated every morning. "Est." prices are converted from tracked US prices (inc. 20% VAT) where no UK listing was found.`;
+$('foot-shops').innerHTML = SHOPS.map(([s])=>`<li>${esc(s)}${META.shops&&META.shops[s]?` <span style="color:#7b8aa3">· ${fmtDate(META.shops[s]).replace(/^\w+ /,'')}</span>`:''}</li>`).join('');
+$('save-grid').innerHTML = SAVINGS.map(v=>`
+  <a class="save-card" href="${v.url}" target="_blank" rel="noopener">
+    <div class="save-top"><span class="save-shop">${esc(v.shop)}</span><span class="save-tag">${esc(v.tag)}</span></div>
+    <h4>${esc(v.title)}</h4>
+    <p>${esc(v.detail)}</p>
+    <span class="save-src">Source ↗ · checked ${fmtDate(v.checked)}</span>
+  </a>`).join('');
+
+/* ===== tabs ===== */
+$('t-all').textContent = DEALS.length; $('t-new').textContent = NEW_COUNT;
+function setTab(t){
+  state.tab=t; shown=PAGE;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  $('new-intro').hidden = t!=='new';
+  try{ history.replaceState(null,'',t==='new'?'#new':location.pathname+location.search); }catch(e){}
+  render();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+window.addEventListener('hashchange',()=>setTab(location.hash==='#new'?'new':'all'));
+setTab(state.tab);
+renderTray();
+
+/* ===== refresh button ===== */
+(function(){
+  const btn = $('refresh'), when = $('refresh-when');
+  if (META.updated){
+    const d = new Date(META.updated+'T12:00:00'), today = new Date();
+    const same = d.toDateString()===today.toDateString();
+    when.textContent = same ? 'checked today' : 'checked ' + d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    btn.title = 'Reload the page to get the latest prices (last checked ' + fmtDate(META.updated) + ')';
+  }
+  btn.addEventListener('click', ()=>{ btn.classList.add('spin'); btn.disabled = true; setTimeout(()=>location.reload(), 350); });
+})();
+
+/* ===== load intro: logo flies into the top left ===== */
+(function(){
+  const root = document.documentElement;
+  if (!root.classList.contains('intro-on')) return;
+  const intro = $('intro'), mark = $('intro-mark'), text = $('intro-text');
+  const target = document.querySelector('header .logo-mark');
+  const t = target.getBoundingClientRect();
+  const S = Math.min(4.2, innerWidth/38*0.32);
+  // sit the big copy exactly over the header logo, then push it to the middle of the screen
+  Object.assign(mark.style,{left:t.left+'px',top:t.top+'px',width:t.width+'px',height:t.height+'px'});
+  const cx = innerWidth/2 - (t.width*S)/2 - t.left, cy = innerHeight*0.42 - (t.height*S)/2 - t.top;
+  mark.style.transform = `translate(${cx}px,${cy}px) scale(${S})`;
+  text.style.top = (innerHeight*0.42 + t.height*S/2 + 34) + 'px';
+  let finished = false;
+  const finish = ()=>{ if(finished) return; finished = true;
+    root.classList.remove('intro-on'); root.classList.add('intro-done'); intro.remove(); };
+  const fly = ()=>{
+    intro.classList.add('go');
+    mark.classList.add('fly');
+    mark.style.transform = 'translate(0,0) scale(1)';
+    intro.classList.add('out');
+    root.classList.add('intro-done');
+    setTimeout(finish, 800);
+  };
+  const timer = setTimeout(fly, 1250);
+  intro.addEventListener('click', ()=>{ clearTimeout(timer); fly(); });
+})();
+</script>
+</body>
+</html>
