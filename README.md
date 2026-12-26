@@ -2,7 +2,7 @@
 
 A gaming monitor price tracker for the UK. It shows over 300 monitors with prices from the big UK retailers in one place, plus deal of the week, new monitors, side-by-side comparisons, expert reviews and ways to save (cashback, PayPal offers, codes).
 
-**Open `index.html`** – it's a single self-contained page, so it works straight from GitHub Pages.
+**Live page:** https://mattmabin-stack.github.io/monitor-deals/ (or open `index.html`, a single self-contained page).
 
 ## What's in here
 
@@ -13,6 +13,7 @@ A gaming monitor price tracker for the UK. It shows over 300 monitors with price
 | `data.json` | Every monitor: specs, prices at each shop, reviews |
 | `meta.json` | When each shop was last checked, and the deal of the week |
 | `savings.json` | Cashback, PayPal and discount-code offers |
+| `icon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `manifest.webmanifest` | The site icon (browser tab, phone home screen) |
 | `tools/` | The update kit: price-checking scripts, merge script and step-by-step runbook |
 
 ## How it updates

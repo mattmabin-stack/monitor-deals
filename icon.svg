@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b5cff"/><stop offset="1" stop-color="#00b4f0"/>
+    </linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a3d"/><stop offset="1" stop-color="#04091a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="25%" r="70%">
+      <stop offset="0" stop-color="#00d4ff" stop-opacity=".35"/><stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#sheen)"/>
+  <!-- stand -->
+  <rect x="232" y="366" width="48" height="52" rx="8" fill="#e8f1ff"/>
+  <rect x="168" y="408" width="176" height="26" rx="13" fill="#ffffff"/>
+  <!-- monitor -->
+  <rect x="76" y="108" width="360" height="262" rx="30" fill="#ffffff"/>
+  <rect x="98" y="130" width="316" height="208" rx="14" fill="url(#scr)"/>
+  <rect x="98" y="130" width="316" height="208" rx="14" fill="url(#glow)"/>
+  <!-- price-drop line -->
+  <polyline points="128,180 196,226 248,204 318,282" fill="none" stroke="#38e8ff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="356,312 286,300 340,250" fill="#38e8ff"/>
+  <!-- pound tag -->
+  <circle cx="356" cy="178" r="30" fill="#38ffb0"/>
+  <text x="356" y="190" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="38" text-anchor="middle" fill="#04213a">£</text>
+</svg>
