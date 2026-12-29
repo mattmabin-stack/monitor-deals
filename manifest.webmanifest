@@ -1,7 +1,10 @@
 {
   "name": "UK Monitor Deals",
   "short_name": "Monitor Deals",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
+  "description": "UK gaming monitor prices, deals and reviews, checked every morning.",
   "display": "standalone",
   "background_color": "#f4f7fc",
   "theme_color": "#0096e0",

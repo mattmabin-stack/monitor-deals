@@ -73,6 +73,40 @@
   @keyframes rf-spin{to{transform:rotate(360deg)}}
   @media (max-width:640px){.refresh small,.region{display:none}.refresh{padding:9px 12px}}
 
+
+  .install{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;color:var(--neon2);
+    background:#fff;border:1.5px solid var(--neon);border-radius:999px;padding:8px 13px 8px 11px;transition:background .15s ease}
+  .install:hover{background:var(--neon-soft)}
+  .install svg{width:16px;height:16px}
+  .install[hidden]{display:none}
+  @media (display-mode:standalone){.install{display:none!important}}
+  @media (max-width:640px){.install span{display:none}.install{padding:8px 10px}}
+
+  .alerts{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;color:var(--muted);
+    background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px 8px 11px}
+  .alerts svg{width:16px;height:16px}
+  .alerts[aria-pressed="true"]{color:var(--neon2);border-color:var(--neon);background:var(--neon-soft)}
+  .alerts[aria-pressed="true"] span::after{content:" on"}
+  @media (max-width:640px){.alerts span{display:none}.alerts{padding:8px 10px}}
+  /* bottom-right deal pop-up */
+  .toasts{position:fixed;right:18px;bottom:18px;z-index:150;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 36px))}
+  .toast{background:#fff;border:1px solid var(--line);border-left:4px solid var(--neon);border-radius:14px;padding:14px 16px 12px;
+    box-shadow:0 18px 40px -16px rgba(11,23,48,.35);animation:toast-in .45s cubic-bezier(.2,.9,.3,1.2) both}
+  .toast.out{animation:toast-out .3s ease forwards}
+  .toast-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .toast-top img{width:28px;height:28px;border-radius:7px}
+  .toast-top b{font-size:15px;flex:1}
+  .toast-x{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px}
+  .toast ul{list-style:none;margin:0;padding:0}
+  .toast li{padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+  .toast li button{all:unset;cursor:pointer;display:block;width:100%}
+  .toast li button:hover b{color:var(--neon2)}
+  .toast li small{display:block;color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:2px}
+  .toast .drop{color:#0a9e5c;font-weight:700}
+  .toast-more{font-size:12px;color:var(--muted);margin-top:6px}
+  @keyframes toast-in{from{opacity:0;transform:translateY(20px) scale(.96)}}
+  @keyframes toast-out{to{opacity:0;transform:translateX(30px)}}
+  @media (prefers-reduced-motion:reduce){.toast,.toast.out{animation:none}}
   /* ---------- load intro: logo flies to the top left ---------- */
   #intro{position:fixed;inset:0;z-index:200;display:none;pointer-events:auto;cursor:pointer;
     background:radial-gradient(circle at 50% 45%,#ffffff 0%,#eef5ff 60%,#e3eefc 100%)}
@@ -565,6 +599,14 @@
     </nav>
     <div class="nav-right">
       <div class="region">🇬🇧 UK · GBP £</div>
+      <button type="button" class="alerts" id="alerts" aria-pressed="false" title="Pop-up alerts when prices drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+        <span>Deal alerts</span>
+      </button>
+      <button type="button" class="install" id="install" hidden aria-label="Install as a desktop app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7v5M9.5 9.5 12 12l2.5-2.5"/></svg>
+        <span>Install app</span>
+      </button>
       <button type="button" class="refresh" id="refresh" aria-label="Refresh prices">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
         <span>Refresh</span><small id="refresh-when"></small>
@@ -1128,6 +1170,104 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setT
 window.addEventListener('hashchange',()=>setTab(location.hash==='#new'?'new':'all'));
 setTab(state.tab);
 renderTray();
+
+
+/* ===== install as a desktop app ===== */
+(function(){
+  if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+  const btn = $('install'); let ask = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; btn.hidden = false; });
+  btn.addEventListener('click', async () => { if (!ask) return; ask.prompt(); await ask.userChoice.catch(()=>{}); ask = null; btn.hidden = true; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+})();
+
+
+/* ===== deal alerts: hourly check, bottom-right pop-up ===== */
+(function(){
+  const KEY = 'umd-prices', ON = 'umd-alerts';
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  const bestOf = d => { const o = (d.o||[])[0]; return o && o.stock!==0 ? {p:o.price, shop:o.shop} : null; };
+  const snap = rows => { const m = {}; rows.forEach(d => { const b = bestOf(d); if (b) m[d.b+'|'+d.m+'|'+d.s+'|'+d.r+'|'+d.hz] = b.p; }); return m; };
+  const money = n => '£' + n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0, maximumFractionDigits:2});
+  function changes(rows, old){
+    const out = [];
+    rows.forEach(d => {
+      const b = bestOf(d); if (!b) return;
+      const k = d.b+'|'+d.m+'|'+d.s+'|'+d.r+'|'+d.hz, before = old[k];
+      if (before == null) out.push({d, b, isNew:true, save:0});
+      else if (before - b.p >= Math.max(5, before*0.03)) out.push({d, b, before, save: before - b.p});
+    });
+    return out.sort((a,b)=> (b.save - a.save) || (a.isNew?1:-1));
+  }
+  const box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('aria-live','polite'); document.body.appendChild(box);
+  function showMe(d){
+    const q = $('f-q'); q.value = d.m; q.dispatchEvent(new Event('input',{bubbles:true}));
+    document.getElementById('deals').scrollIntoView({behavior:'smooth'});
+  }
+  function toast(list){
+    const drops = list.filter(x=>!x.isNew), fresh = list.filter(x=>x.isNew);
+    const title = drops.length ? `${drops.length} price drop${drops.length>1?'s':''}` + (fresh.length?` + ${fresh.length} new`:'') : `${fresh.length} new monitor${fresh.length>1?'s':''}`;
+    const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','status');
+    const top = list.slice(0,4);
+    el.innerHTML = `<div class="toast-top"><img src="icon-192.png" alt=""><b>${title}</b><button class="toast-x" aria-label="Close">×</button></div>
+      <ul>${top.map((x,i)=>`<li><button data-i="${i}"><b>${esc(x.d.b)} ${esc(x.d.m)}</b>
+        <small>${x.isNew ? `New · ${money(x.b.p)} at ${esc(x.b.shop)}` : `<span class="drop">${money(x.b.p)}</span> was ${money(x.before)} · ${esc(x.b.shop)}`}</small></button></li>`).join('')}</ul>
+      ${list.length>4?`<div class="toast-more">+ ${list.length-4} more</div>`:''}`;
+    const close = () => { el.classList.add('out'); setTimeout(()=>el.remove(), 300); };
+    el.querySelector('.toast-x').onclick = close;
+    el.querySelectorAll('li button').forEach(b => b.onclick = () => { showMe(top[+b.dataset.i].d); close(); });
+    box.appendChild(el); setTimeout(close, 60000);
+    // system pop-up too (bottom right on Windows) when alerts are on and the app isn't in front
+    if (store.get(ON)==='1' && 'Notification' in window && Notification.permission==='granted' && document.visibilityState!=='visible') {
+      try {
+        const n = new Notification('UK Monitor Deals – ' + title, {
+          body: top.map(x => `${x.d.b} ${x.d.m}: ${money(x.b.p)}${x.isNew?' (new)':' (was '+money(x.before)+')'}`).join('\n'),
+          icon: 'icon-192.png', tag: 'umd-deals' });
+        n.onclick = () => { window.focus(); showMe(top[0].d); n.close(); };
+      } catch(e){}
+    }
+  }
+  function compare(rows){
+    const raw = store.get(KEY);
+    const now = snap(rows);
+    if (!raw) { store.set(KEY, JSON.stringify(now)); return; }   // first visit: just remember today's prices
+    let old = {}; try { old = JSON.parse(raw); } catch(e){}
+    const list = changes(rows, old);
+    store.set(KEY, JSON.stringify(now));
+    if (list.length) toast(list);
+  }
+  // on open: what's changed since this device last looked
+  setTimeout(() => compare(RAW), 2600);
+  // every hour: fetch the newest prices (only on the live site) and pop up anything new
+  let lastUpdated = META.updated;
+  async function check(){
+    if (!/github\.io$/.test(location.hostname)) return;
+    try {
+      const m = await fetch('meta.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json());
+      if (!m.updated || m.updated === lastUpdated) return;
+      const rows = await fetch('data.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json());
+      lastUpdated = m.updated;
+      compare(rows);
+      const w = $('refresh-when'); if (w) w.textContent = 'new prices – tap to load';
+    } catch(e){}
+  }
+  setInterval(check, 60*60*1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible') check(); });
+  // the bell button
+  const bell = $('alerts');
+  const paint = () => bell.setAttribute('aria-pressed', store.get(ON)==='1' ? 'true' : 'false');
+  paint();
+  bell.addEventListener('click', async () => {
+    if (store.get(ON)==='1') { store.set(ON,'0'); return paint(); }
+    if ('Notification' in window && Notification.permission!=='granted') { try { await Notification.requestPermission(); } catch(e){} }
+    store.set(ON,'1'); paint();
+  });
+})();
 
 /* ===== refresh button ===== */
 (function(){

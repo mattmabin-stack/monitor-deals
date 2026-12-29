@@ -16,6 +16,11 @@ A gaming monitor price tracker for the UK. It shows over 300 monitors with price
 | `icon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `manifest.webmanifest` | The site icon (browser tab, phone home screen) |
 | `tools/` | The update kit: price-checking scripts, merge script and step-by-step runbook |
 
+## Desktop app and deal alerts
+
+- **Install app:** open the live page in Chrome or Edge and click **Install app** at the top (or the install icon in the address bar). It opens in its own window with the Monitor Deals icon, and you can pin it to the taskbar or desktop.
+- **Deal alerts:** click **Deal alerts** to turn on pop-ups. While the app is open (even minimised) it checks for new prices every hour and pops up in the bottom right with any price drops or new monitors. When you open it, it also shows what's changed since your last visit. It remembers prices on this device only.
+
 ## How it updates
 
 A daily update collects prices from each retailer, merges them into `data.json` with `tools/update.py`, and rebuilds `index.html` from `template.html`. See `tools/README.md` for the full steps.
