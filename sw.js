@@ -1,6 +1,6 @@
 // UK Monitor Deals – lets the page install as a desktop app.
 // Always tries the internet first so prices are fresh; falls back to the last copy when offline.
-const CACHE = 'umd-v1';
+const CACHE = 'umd-v2';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', e => {
