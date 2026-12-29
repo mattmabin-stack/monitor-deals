@@ -603,7 +603,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
         <span>Deal alerts</span>
       </button>
-      <button type="button" class="install" id="install" hidden aria-label="Install as a desktop app">
+      <button type="button" class="install" id="install" aria-label="Install as a desktop app">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7v5M9.5 9.5 12 12l2.5-2.5"/></svg>
         <span>Install app</span>
       </button>
@@ -1177,9 +1177,30 @@ renderTray();
   if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) {
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
+  const LIVE = 'https://mattmabin-stack.github.io/monitor-deals/';
   const btn = $('install'); let ask = null;
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; btn.hidden = false; });
-  btn.addEventListener('click', async () => { if (!ask) return; ask.prompt(); await ask.userChoice.catch(()=>{}); ask = null; btn.hidden = true; });
+  btn.hidden = matchMedia('(display-mode: standalone)').matches;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+  function help(){
+    const ua = navigator.userAgent, edge = /Edg\//.test(ua), chrome = /Chrome\//.test(ua) && !edge;
+    const steps = edge
+      ? '<li>Click the <b>⋯</b> menu (top right of Edge)</li><li>Go to <b>Apps</b> → <b>Install this site as an app</b></li><li>Click <b>Install</b></li>'
+      : chrome
+      ? '<li>Click the <b>⋮</b> menu (top right of Chrome)</li><li>Go to <b>Cast, save and share</b> → <b>Install page as app…</b></li><li>Click <b>Install</b></li>'
+      : '<li>Open this page in <b>Chrome</b> or <b>Edge</b> on your PC – they can install it as an app</li>';
+    const box = document.querySelector('.toasts') || document.body;
+    const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','dialog');
+    el.innerHTML = `<div class="toast-top"><img src="icon-192.png" alt=""><b>Install Monitor Deals</b><button class="toast-x" aria-label="Close">×</button></div>
+      <ol style="margin:0;padding-left:20px;font-size:13px;line-height:1.7">${steps}</ol>
+      <div class="toast-more">It then opens in its own window with the Monitor Deals icon – right-click it in the taskbar to pin it.</div>`;
+    el.querySelector('.toast-x').onclick = () => el.remove();
+    box.appendChild(el);
+  }
+  btn.addEventListener('click', async () => {
+    if (!/github\.io$/.test(location.hostname)) { window.open(LIVE, '_blank', 'noopener'); return; }
+    if (ask) { ask.prompt(); const r = await ask.userChoice.catch(()=>({})); ask = null; if (r.outcome === 'accepted') btn.hidden = true; return; }
+    help();
+  });
   window.addEventListener('appinstalled', () => { btn.hidden = true; });
 })();
 
