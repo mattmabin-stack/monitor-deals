@@ -13,7 +13,7 @@ A gaming monitor price tracker for the UK. It shows over 300 monitors with price
 | `data.json` | Every monitor: specs, prices at each shop, reviews |
 | `meta.json` | When each shop was last checked, and the deal of the week |
 | `savings.json` | Cashback, PayPal and discount-code offers |
-| `icon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `manifest.webmanifest` | The site icon (browser tab, phone home screen) |
+| `icon.svg`, `icon-small.svg`, `icon-32/48.png`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `manifest.webmanifest` | The site icon (browser tab, phone home screen) |
 | `tools/` | The update kit: price-checking scripts, merge script and step-by-step runbook |
 
 ## Desktop app and deal alerts
